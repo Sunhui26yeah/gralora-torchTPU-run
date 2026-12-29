@@ -1,0 +1,16 @@
+{
+ "attempt": 5,
+ "type": "full",
+ "sha": "708091eadeeb0baf135c02c32bae39bd6be2cd87",
+ "branch": "attempt-5",
+ "pr": 24,
+ "start_utc": "2026-12-29T23:27:02Z",
+ "end_utc": "2026-12-29T23:27:12Z",
+ "exit_code": 143,
+ "wall_time_s": 10.0,
+ "consistency": [],
+ "consistent": "not applicable",
+ "error_first_line": "none: stopped by hand, wrong commit",
+ "fixes_issue": null,
+ "opened_issue": 26
+}
