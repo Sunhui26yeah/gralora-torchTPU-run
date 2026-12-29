@@ -3,7 +3,7 @@
 TYPE=$1; OUT=$2
 set -o pipefail
 cd ~/gralora/repo; . ~/gralora/venv/bin/activate
-export TOKENIZERS_PARALLELISM=false WANDB_MODE=offline PYTHONUNBUFFERED=1 MASTER_ADDR=localhost MASTER_PORT=29501
+export TOKENIZERS_PARALLELISM=false WANDB_MODE=offline PYTHONUNBUFFERED=1
 mkdir -p $OUT
 CAP=""; EVALDIR=$PWD
 if [ $TYPE = smoke ]; then
@@ -12,7 +12,7 @@ if [ $TYPE = smoke ]; then
 fi
 CODE=$PWD
 echo "### TRAIN_START $(date -u +%FT%TZ)"
-torchrun --nnodes 1 --nproc_per_node 1 $CODE/finetune_commonsense.py \
+python $CODE/finetune_commonsense.py \
   --base_model Qwen/Qwen2.5-1.5B --output_dir $OUT \
   --lora_r 64 --lora_alpha 128 --rasa_k 8 --gralora_k 4 \
   --data_name zwhe99/commonsense_170k --data_dir $CODE/data \
