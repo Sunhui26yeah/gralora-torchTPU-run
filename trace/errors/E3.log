@@ -1,0 +1,27 @@
+##### occurrence at 2026-12-29T21:48:36Z on gpu: bash setup.sh  # python3 -m venv venv
++ python3 -m venv venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/user/gralora/venv/bin/python3
+
++ python3 -m pip install --user virtualenv
+/usr/bin/python3: No module named pip
++ . venv/bin/activate
+setup.sh: line 4: venv/bin/activate: No such file or directory
++ git clone -q https://github.com/SqueezeBits/GraLoRA.git GraLoRA
++ cd GraLoRA
++ git rev-parse HEAD
+853e7c9b0d5c7eaa01767566ab53c14ef5479c5a
++ pip install -q -U 'pip<25' 'setuptools<70' wheel
+setup.sh: line 6: pip: command not found
++ echo SETUP_FAILED
+SETUP_FAILED
++ exit 1
+

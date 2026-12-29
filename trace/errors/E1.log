@@ -1,0 +1,8 @@
+##### occurrence at 2026-12-29T21:46:40Z on local: bin/vm.sh start gpu (gcloud compute instances ssh issta-g2 ...)
+ERROR: (gcloud.compute.instances) Invalid choice: 'ssh'.
+Maybe you meant:
+  gcloud compute
+
+To search the help text of gcloud commands, run:
+  gcloud help -- SEARCH_TERMS
+
