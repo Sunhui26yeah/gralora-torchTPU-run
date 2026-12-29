@@ -27,6 +27,7 @@ from transformers.utils import is_flash_attn_2_available
 from transformers.integrations.deepspeed import is_deepspeed_zero3_enabled
 from utils.trainer_utils import LionTrainer
 from utils.tpu_utils import TPULionTrainer, tpu_available
+from utils.tpu_attention import use_flash_attention_numerics
 
 def train(
     # model/data params
@@ -231,6 +232,8 @@ def train(
     if on_tpu:
         # DeepSpeed casts the whole model, including the adapters, to bf16 (engine.py: self.module.bfloat16())
         model = model.bfloat16().to("tpu")
+        # The original run uses FlashAttention 2, whose results differ from "eager" at padding positions
+        use_flash_attention_numerics(model.get_base_model())
 
     if gc:
         model.gradient_checkpointing_enable({"use_reentrant": False})
