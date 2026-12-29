@@ -64,6 +64,15 @@ eval: batch size 1, 4 beams, max 32 new tokens.
 | 2 processes x micro-batch 96 | 1 process, micro-batch 8, 24 accumulation steps | One device. By calculation (not by a test run), the logits of a 96x256 micro-batch need 96 x 256 x 151,936 x (2+4) bytes = 22 GB before the backward pass, more than the L4 (24 GB) has left or the TPU has. The global batch stays 192. The mean loss is taken per micro-batch, so the partition is identical on both machines. |
 | W&B online | `WANDB_MODE=offline` | No account or key is used. |
 
+### Note added before the first TPU training step: the effective optimizer is AdamW
+
+The command passes `--use_lion`, but the DeepSpeed config offloads the optimizer to the CPU. In that case
+accelerate 0.33.0 (the pinned version) replaces the script's optimizer with
+`DeepSpeedCPUAdam(optimizer.param_groups)` (`Accelerator._prepare_deepspeed`). The original command therefore
+trains with AdamW (lr 2e-4, betas 0.9/0.95 taken from the Lion parameter group, eps 1e-8, weight decay 0).
+The paper's Table 9 lists LionW. The GPU reference runs the unmodified original, so the TPU version reproduces
+AdamW. The hyperparameters and the criteria below do not change.
+
 ## Consistency criteria (A.3)
 
 Reference: one GPU full run of the original code, seed 42. Fixed before the first TPU run.
