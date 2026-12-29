@@ -1,0 +1,45 @@
+{
+ "attempt": 3,
+ "type": "smoke",
+ "sha": "5b8774cfacee8799bf3abaf259dd339b6d246c63",
+ "branch": "attempt-3",
+ "pr": 20,
+ "start_utc": "2026-12-29T22:38:33Z",
+ "end_utc": "2026-12-29T22:54:49Z",
+ "exit_code": 0,
+ "wall_time_s": 976.0,
+ "consistency": [
+  {
+   "metric": "training loss, step 1",
+   "tpu": 2.8851,
+   "gpu": 2.8844,
+   "difference": 0.02426847871308227,
+   "threshold": 2,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "training loss, mean of steps 41-50",
+   "tpu": 1.16707,
+   "gpu": 1.15412,
+   "difference": 1.122067029425018,
+   "threshold": 3,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "pooled accuracy, 80 examples",
+   "tpu": 65.0,
+   "gpu": 66.25,
+   "difference": -1.25,
+   "threshold": 10,
+   "unit": "points",
+   "pass": true
+  }
+ ],
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": 17,
+ "opened_issue": 21,
+ "note": "The smoke check passes, but the attempt is classified as failed: the first updates differ from the GPU because the original run does not apply the learning-rate schedule."
+}
