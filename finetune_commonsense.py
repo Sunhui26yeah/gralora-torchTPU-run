@@ -314,7 +314,7 @@ def train(
         load_best_model_at_end=True if val_set_size > 0 else False,
         
         # efficiency
-        bf16=bf16,
+        bf16=bf16 and not on_tpu,  # on the TPU the model itself is bf16; this flag would add autocast
         fp16=fp16,
         deepspeed=deepspeed,
         group_by_length=group_by_length,
