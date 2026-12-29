@@ -1,0 +1,9 @@
+##### occurrence at 2026-12-29T21:54:59Z on tpu: python3 scripts/tools/dl_dataset.py zwhe99/commonsense_170k data/zwhe99/commonsense_170k
+Repo card metadata block was not found. Setting CardData to empty.
+
+Downloading data:   0%|          | 0.00/30.1M [00:00<?, ?B/s]'(ReadTimeoutError("HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 1cb90238-3d4f-4bbb-8bef-d1389dbab6f5)')' thrown while requesting GET https://huggingface.co/datasets/zwhe99/commonsense_170k/resolve/0bb8db2aeb804406a1bec77e52f8fec5a4da4c3b/data/train-00000-of-00001.parquet
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: c48992d5-d96b-48f5-be86-d475fc53e907)')' thrown while requesting GET https://huggingface.co/datasets/zwhe99/commonsense_170k/resolve/0bb8db2aeb804406a1bec77e52f8fec5a4da4c3b/data/train-00000-of-00001.parquet
+Retrying in 2s [Retry 2/5].
+
+
