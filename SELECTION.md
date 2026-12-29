@@ -73,6 +73,13 @@ trains with AdamW (lr 2e-4, betas 0.9/0.95 taken from the Lion parameter group, 
 The paper's Table 9 lists LionW. The GPU reference runs the unmodified original, so the TPU version reproduces
 AdamW. The hyperparameters and the criteria below do not change.
 
+### Note added after attempt 3: the effective learning rate is constant
+
+`LionTrainer.create_optimizer` always builds a new optimizer, and Trainer calls it twice when DeepSpeed is on. The
+scheduler stays attached to the first optimizer, so the one that trains keeps lr 2e-4. The warm-up and the cosine
+decay of the command appear in the logs but are not applied. The TPU version reproduces this. The criteria below do
+not change.
+
 ## Consistency criteria (A.3)
 
 Reference: one GPU full run of the original code, seed 42. Fixed before the first TPU run.
