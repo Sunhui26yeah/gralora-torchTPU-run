@@ -3,6 +3,7 @@
 TYPE=$1; OUT=$2
 set -o pipefail
 cd ~/gralora/repo; . ~/gralora/venv/bin/activate
+export TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT=$HOME/gralora/compile_cache; mkdir -p $TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT
 export TOKENIZERS_PARALLELISM=false WANDB_MODE=offline PYTHONUNBUFFERED=1
 mkdir -p $OUT
 CAP=""; EVALDIR=$PWD
