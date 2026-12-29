@@ -1,0 +1,3 @@
+##### occurrence at 2026-12-29T22:04:45Z on gpu: ssh gpu 'pkill -INT -f "torchrun --nnodes 1"; ...; bash probe16.sh'
+(no output; ssh exit 255)
+

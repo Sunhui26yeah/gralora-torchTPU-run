@@ -1,0 +1,26 @@
+##### occurrence at 2026-12-29T22:02:23Z on tpu: timeout 280 python probe_train.py gc
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[[ip]:8471]
+256 0 12.2456 213.37
+256 1 12.2456 0.22
+256 2 12.2456 0.22
+256 3 12.2456 0.22
+256 4 12.2456 0.22
+https://symbolize.stripped_domain/r/?trace=578444,704402e424af&map= 
+*** SIGTERM received by PID 3806 (TID 3806) on cpu 12, si_code=0, from PID 3804; stack trace: ***
+PC: @           0x578444  (unknown)  _PyFunction_Vectorcall
+    @     0x704398f2e2da       1888  FailureSignalHandler()
+    @     0x704402e424b0  861243856  (unknown)
+    @           0xa1a360  (unknown)  (unknown)
+https://symbolize.stripped_domain/r/?trace=578444,704398f2e2d9,704402e424af,a1a35f&map= 
+E1229 22:00:35.907069    3806 coredump_hook.cc:248] RAW: Remote crash gathering disabled for SIGTERM.
+E1229 22:00:36.258677    3806 process_state.cc:952] RAW: Raising signal 15 with default behavior
+
+real	4m40.836s
+user	5m42.802s
+sys	0m41.517s
+
