@@ -21,6 +21,10 @@ class MasterWeightAdamW(Optimizer):
     replaces the optimizer with `DeepSpeedCPUAdam(optimizer.param_groups)` (Accelerator._prepare_deepspeed). This is
     AdamW with the Lion parameter group's lr and betas (0.9, 0.95), eps 1e-8 and bias correction.
 
+    The learning rate stays constant. In the original run, Trainer creates the scheduler for a first optimizer, and
+    LionTrainer.create_optimizer then builds a second one, which trains without any scheduler. The schedule shows up
+    in the logs only; here it changes `param_groups` for the same logs, and the update uses `effective_lr`.
+
     DeepSpeed ZeRO accumulates gradients in bf16, casts them to fp32, clips them by their global norm, updates fp32
     master weights and copies these back to the bf16 parameters. Weight decay is 0 in all scripts and not supported.
     """
@@ -30,6 +34,7 @@ class MasterWeightAdamW(Optimizer):
             raise NotImplementedError("MasterWeightAdamW supports only weight_decay=0")
         self.max_grad_norm = max_grad_norm
         self.last_grad_norm = None
+        self.effective_lr = lr
         super().__init__(params, {"lr": lr, "betas": betas, "eps": eps, "weight_decay": weight_decay, "step": 0})
         self._update = torch.compile(self._update_all, backend="tpu", dynamic=False)
 
@@ -65,7 +70,7 @@ class MasterWeightAdamW(Optimizer):
             scalar = lambda x: torch.tensor(x, dtype=torch.float32, device=params[0].device)
             masters, ms, vs, new_params, self.last_grad_norm = self._update(
                 [p.grad for p in params], *([s[k] for s in states] for k in ("master", "exp_avg", "exp_avg_sq")),
-                scalar(group["lr"] / (1 - beta1 ** group["step"])), scalar(1 / math.sqrt(1 - beta2 ** group["step"])),
+                scalar(self.effective_lr / (1 - beta1 ** group["step"])), scalar(1 / math.sqrt(1 - beta2 ** group["step"])),
                 self.max_grad_norm, beta1, beta2, group["eps"],
             )
             for p, s, w, m, v, n in zip(params, states, masters, ms, vs, new_params):
