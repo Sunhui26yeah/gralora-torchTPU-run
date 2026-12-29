@@ -1,0 +1,44 @@
+{
+ "attempt": 4,
+ "type": "smoke",
+ "sha": "2dcb0842fa9843a87f2bec95c886d51510f29176",
+ "branch": "attempt-4",
+ "pr": 23,
+ "start_utc": "2026-12-29T23:06:50Z",
+ "end_utc": "2026-12-29T23:26:00Z",
+ "exit_code": 0,
+ "wall_time_s": 1150.0,
+ "consistency": [
+  {
+   "metric": "training loss, step 1",
+   "tpu": 2.8851,
+   "gpu": 2.8844,
+   "difference": 0.02426847871308227,
+   "threshold": 2,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "training loss, mean of steps 41-50",
+   "tpu": 1.1542,
+   "gpu": 1.15412,
+   "difference": 0.0069316882126518875,
+   "threshold": 3,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "pooled accuracy, 80 examples",
+   "tpu": 70.0,
+   "gpu": 66.25,
+   "difference": 3.75,
+   "threshold": 10,
+   "unit": "points",
+   "pass": true
+  }
+ ],
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": 21,
+ "opened_issue": null
+}
