@@ -22,3 +22,4 @@
 | 2 | smoke | silent failure: attention at padding positions differs, gradients 17 times too large | #17 | #16 |
 | 3 | smoke | silent failure: learning-rate schedule applied, which the original run does not do | #21 | #20 |
 | 4 | smoke | passed | - | #23 |
+| 5 | full | stopped after 10 s: started from the wrong commit | #26 | #24 (closed) |
