@@ -1,0 +1,24 @@
+##### occurrence at 2026-12-29T21:49:35Z on gpu: sudo apt-get install -y python3.10-venv python3-dev build-essential
++ mkdir -p /home/user/gralora
++ cd /home/user/gralora
++ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3.10-venv python3-dev build-essential
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package build-essential is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Package 'build-essential' has no installation candidate
++ . venv/bin/activate
+setup.sh: line 4: venv/bin/activate: No such file or directory
++ git clone -q https://github.com/SqueezeBits/GraLoRA.git GraLoRA
++ cd GraLoRA
++ git rev-parse HEAD
+853e7c9b0d5c7eaa01767566ab53c14ef5479c5a
++ pip install -q -U 'pip<25' 'setuptools<70' wheel
+setup.sh: line 6: pip: command not found
++ echo SETUP_FAILED
+SETUP_FAILED
++ exit 1
+
