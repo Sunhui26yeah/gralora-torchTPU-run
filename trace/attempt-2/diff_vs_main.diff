@@ -1,0 +1,389 @@
+diff --git a/SELECTION.md b/SELECTION.md
+index 666fe1d..e2e6852 100644
+--- a/SELECTION.md
++++ b/SELECTION.md
+@@ -64,6 +64,15 @@ eval: batch size 1, 4 beams, max 32 new tokens.
+ | 2 processes x micro-batch 96 | 1 process, micro-batch 8, 24 accumulation steps | One device. By calculation (not by a test run), the logits of a 96x256 micro-batch need 96 x 256 x 151,936 x (2+4) bytes = 22 GB before the backward pass, more than the L4 (24 GB) has left or the TPU has. The global batch stays 192. The mean loss is taken per micro-batch, so the partition is identical on both machines. |
+ | W&B online | `WANDB_MODE=offline` | No account or key is used. |
+ 
++### Note added before the first TPU training step: the effective optimizer is AdamW
++
++The command passes `--use_lion`, but the DeepSpeed config offloads the optimizer to the CPU. In that case
++accelerate 0.33.0 (the pinned version) replaces the script's optimizer with
++`DeepSpeedCPUAdam(optimizer.param_groups)` (`Accelerator._prepare_deepspeed`). The original command therefore
++trains with AdamW (lr 2e-4, betas 0.9/0.95 taken from the Lion parameter group, eps 1e-8, weight decay 0).
++The paper's Table 9 lists LionW. The GPU reference runs the unmodified original, so the TPU version reproduces
++AdamW. The hyperparameters and the criteria below do not change.
++
+ ## Consistency criteria (A.3)
+ 
+ Reference: one GPU full run of the original code, seed 42. Fixed before the first TPU run.
+diff --git a/commonsense_evaluate.py b/commonsense_evaluate.py
+index 8d0f19b..123673f 100644
+--- a/commonsense_evaluate.py
++++ b/commonsense_evaluate.py
+@@ -19,6 +19,9 @@ from tqdm import tqdm
+ from transformers import GenerationConfig, AutoModelForCausalLM, AutoTokenizer, set_seed
+ set_seed(42)
+ 
++from utils.tpu_utils import tpu_available
++ON_TPU = tpu_available()
++
+ if torch.cuda.is_available():
+     device = "cuda"
+ else:
+@@ -209,7 +212,7 @@ def load_model(args) -> tuple:
+ 
+     model = AutoModelForCausalLM.from_pretrained(
+         base_model,
+-        device_map="auto",
++        device_map="auto" if not ON_TPU else None,
+         attn_implementation="eager",
+         torch_dtype=torch.bfloat16 if args.bf16 else torch.float16 if args.fp16 else torch.float32,
+     )
+@@ -229,6 +232,12 @@ def load_model(args) -> tuple:
+     if peft_model:
+         model = PeftModel.from_pretrained(model, peft_model)
+     model.eval()
++    if ON_TPU:
++        # The adapters are fp32 here; the TPU default would multiply them in bf16
++        torch.set_float32_matmul_precision("highest")
++        from utils.tpu_generate import TPUGenerationProxy
++        model = model.to("tpu")
++        return tokenizer, TPUGenerationProxy(model, model.get_base_model() if peft_model else model)
+     if torch.__version__ >= "2" and sys.platform != "win32":
+         model = torch.compile(model)
+             
+diff --git a/finetune_commonsense.py b/finetune_commonsense.py
+index 272086b..f8e668a 100644
+--- a/finetune_commonsense.py
++++ b/finetune_commonsense.py
+@@ -26,6 +26,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed, Trainer
+ from transformers.utils import is_flash_attn_2_available
+ from transformers.integrations.deepspeed import is_deepspeed_zero3_enabled
+ from utils.trainer_utils import LionTrainer
++from utils.tpu_utils import TPULionTrainer, tpu_available
+ 
+ def train(
+     # model/data params
+@@ -91,8 +92,15 @@ def train(
+         base_model
+     ), "Please specify a --base_model, e.g. --base_model='decapoda-research/llama-7b-hf'"
+     gradient_accumulation_steps = batch_size // micro_batch_size
+-
+-    device_map = "auto"
++    on_tpu = tpu_available()
++    if on_tpu:
++        assert use_lion and bf16, "The TPU path supports --use_lion with --bf16"
++        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
++        if deepspeed:
++            print(f"TPU: {deepspeed} is not used; TPULionTrainer reproduces what it does on one device")
++            deepspeed = None
++
++    device_map = "auto" if not on_tpu else None
+     world_size = int(os.environ.get("WORLD_SIZE", 1))
+     ddp = world_size != 1
+     if ddp:
+@@ -220,6 +228,10 @@ def train(
+         model = get_peft_model(model, peft_config)
+         model.enable_input_require_grads() # https://github.com/huggingface/trl/issues/801
+ 
++    if on_tpu:
++        # DeepSpeed casts the whole model, including the adapters, to bf16 (engine.py: self.module.bfloat16())
++        model = model.bfloat16().to("tpu")
++
+     if gc:
+         model.gradient_checkpointing_enable({"use_reentrant": False})
+ 
+@@ -302,7 +314,7 @@ def train(
+         load_best_model_at_end=True if val_set_size > 0 else False,
+         
+         # efficiency
+-        bf16=bf16,
++        bf16=bf16 and not on_tpu,  # on the TPU the model itself is bf16; this flag would add autocast
+         fp16=fp16,
+         deepspeed=deepspeed,
+         group_by_length=group_by_length,
+@@ -322,18 +334,18 @@ def train(
+     
+     trainer_class = Trainer
+     if use_lion:
+-        trainer_class = LionTrainer
++        trainer_class = TPULionTrainer if on_tpu else LionTrainer
+     trainer = trainer_class(
+         model=model,
+         train_dataset=train_data,
+         eval_dataset=val_data,
+         args=training_args,
+         data_collator=transformers.DataCollatorForSeq2Seq(
+-            tokenizer, pad_to_multiple_of=8, return_tensors="pt", padding=True
++            tokenizer, pad_to_multiple_of=64 if on_tpu else 8, return_tensors="pt", padding=True
+         ),
+     )
+ 
+-    if torch.__version__ >= "2" and sys.platform != "win32":
++    if torch.__version__ >= "2" and not on_tpu and sys.platform != "win32":
+         model = torch.compile(model)
+ 
+     trainer.train(resume_from_checkpoint=resume_from_checkpoint)
+diff --git a/scripts/tpu/run_tpu.sh b/scripts/tpu/run_tpu.sh
+index d9d2f9f..8a73a82 100755
+--- a/scripts/tpu/run_tpu.sh
++++ b/scripts/tpu/run_tpu.sh
+@@ -3,7 +3,8 @@
+ TYPE=$1; OUT=$2
+ set -o pipefail
+ cd ~/gralora/repo; . ~/gralora/venv/bin/activate
+-export TOKENIZERS_PARALLELISM=false WANDB_MODE=offline PYTHONUNBUFFERED=1 MASTER_ADDR=localhost MASTER_PORT=29501
++export TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT=$HOME/gralora/compile_cache; mkdir -p $TORCH_TPU_TIER3_COMPILATION_CACHE_ROOT
++export TOKENIZERS_PARALLELISM=false WANDB_MODE=offline PYTHONUNBUFFERED=1
+ mkdir -p $OUT
+ CAP=""; EVALDIR=$PWD
+ if [ $TYPE = smoke ]; then
+@@ -12,7 +13,7 @@ if [ $TYPE = smoke ]; then
+ fi
+ CODE=$PWD
+ echo "### TRAIN_START $(date -u +%FT%TZ)"
+-torchrun --nnodes 1 --nproc_per_node 1 $CODE/finetune_commonsense.py \
++python $CODE/finetune_commonsense.py \
+   --base_model Qwen/Qwen2.5-1.5B --output_dir $OUT \
+   --lora_r 64 --lora_alpha 128 --rasa_k 8 --gralora_k 4 \
+   --data_name zwhe99/commonsense_170k --data_dir $CODE/data \
+diff --git a/utils/tpu_generate.py b/utils/tpu_generate.py
+new file mode 100644
+index 0000000..1c522f5
+--- /dev/null
++++ b/utils/tpu_generate.py
+@@ -0,0 +1,105 @@
++"""Beam search on the TPU with fixed tensor shapes.
++
++`generate()` runs unchanged on the CPU (beam bookkeeping and scores in fp32, as on the GPU). Only the model call goes to
++the TPU: `TPUGenerationProxy.forward` pads the prompt on the left to a multiple of 64 and keeps a key/value cache of
++fixed length, so one prefill and one decode graph per prompt bucket are compiled, instead of one graph per token.
++"""
++import torch
++from transformers import PreTrainedModel
++from transformers.cache_utils import Cache
++from transformers.modeling_outputs import CausalLMOutputWithPast
++
++BUCKET = 64
++MAX_NEW_TOKENS = 32
++
++
++class _FixedCache(Cache):
++    """Key/value tensors of fixed length, written at `cache_position`."""
++
++    def __init__(self, keys, values):
++        super().__init__()
++        self.keys, self.values = list(keys), list(values)
++
++    def update(self, key_states, value_states, layer_idx, cache_kwargs=None):
++        pos = cache_kwargs["cache_position"]
++        self.keys[layer_idx] = self.keys[layer_idx].index_copy(2, pos, key_states)
++        self.values[layer_idx] = self.values[layer_idx].index_copy(2, pos, value_states)
++        return self.keys[layer_idx], self.values[layer_idx]
++
++    def get_seq_length(self, layer_idx=0):
++        return 0
++
++    def get_usable_length(self, new_seq_length, layer_idx=0):
++        return self.keys[0].shape[2] - new_seq_length
++
++    def get_max_length(self):
++        return self.keys[0].shape[2]
++
++
++class _ProxyCache:
++    """What `generate()` sees as past_key_values: the TPU tensors and the beam order to apply before the next step."""
++
++    def __init__(self, keys, values, valid, pad, length):
++        self.keys, self.values, self.valid, self.pad, self.length = keys, values, valid, pad, length
++        self.beam_idx = torch.arange(valid.shape[0])
++
++    def reorder_cache(self, beam_idx):
++        self.beam_idx = beam_idx.cpu()
++
++
++class TPUGenerationProxy(PreTrainedModel):
++    main_input_name = "input_ids"
++    _supports_cache_class = False
++
++    def __init__(self, model, causal_lm):
++        super().__init__(causal_lm.config)
++        self.generation_config = causal_lm.generation_config
++        self._anchor = torch.nn.Parameter(torch.zeros(1), requires_grad=False)  # makes self.device the CPU
++        self.__dict__["causal_lm"] = causal_lm
++        self.__dict__["peft_model"] = model
++        # The mask is built in _step; the original function reads tensor values, which breaks the graph
++        causal_lm.model._update_causal_mask = lambda attention_mask, *args, **kwargs: attention_mask
++        self.__dict__["_compiled"] = torch.compile(self._step, backend="tpu", dynamic=False)
++
++    def _step(self, tokens, valid, pos, position_ids, beam_idx, keys, values):
++        lm = self.causal_lm
++        cache = _FixedCache([k.index_select(0, beam_idx) for k in keys], [v.index_select(0, beam_idx) for v in values])
++        visible = valid[:, None, None, :] & (torch.arange(valid.shape[1], device=pos.device)[None] <= pos[:, None])[None, None]
++        mask = torch.zeros_like(visible, dtype=lm.dtype).masked_fill(~visible, torch.finfo(lm.dtype).min)
++        hidden = lm.model(
++            input_ids=tokens, attention_mask=mask, position_ids=position_ids, past_key_values=cache,
++            use_cache=True, cache_position=pos,
++        )[0]
++        return lm.lm_head(hidden[:, -1:]).float(), cache.keys, cache.values
++
++    def prepare_inputs_for_generation(self, input_ids, past_key_values=None, attention_mask=None, **kwargs):
++        return {"input_ids": input_ids, "attention_mask": attention_mask, "past_key_values": past_key_values}
++
++    @torch.no_grad()
++    def forward(self, input_ids, attention_mask=None, past_key_values=None, **kwargs):
++        batch, length = input_ids.shape
++        cfg, dev = self.config, torch.device("tpu")
++        if past_key_values is None:
++            bucket = -(-length // BUCKET) * BUCKET
++            pad = bucket - length
++            total = bucket + MAX_NEW_TOKENS
++            valid = torch.zeros(batch, total, dtype=torch.bool)
++            valid[:, pad:bucket] = attention_mask.bool()
++            shape = (batch, cfg.num_key_value_heads, total, cfg.hidden_size // cfg.num_attention_heads)
++            zeros = [torch.zeros(shape, dtype=self.causal_lm.dtype, device=dev) for _ in range(cfg.num_hidden_layers)]
++            cache = _ProxyCache(zeros, zeros, valid, pad, 0)
++            tokens = torch.nn.functional.pad(input_ids, (pad, 0), value=cfg.eos_token_id)
++            pos = torch.arange(bucket)
++        else:
++            cache = past_key_values
++            pos = torch.tensor([cache.pad + length - 1])
++            cache.valid = cache.valid.index_select(0, cache.beam_idx).clone()
++            cache.valid[:, pos] = True
++            tokens = input_ids[:, -1:]
++        position_ids = (cache.valid.long().cumsum(-1) - 1).clamp(min=0)[:, pos]
++        logits, cache.keys, cache.values = self._compiled(
++            tokens.to(dev), cache.valid.to(dev), pos.to(dev), position_ids.to(dev), cache.beam_idx.to(dev),
++            cache.keys, cache.values,
++        )
++        cache.beam_idx = torch.arange(batch)
++        return CausalLMOutputWithPast(logits=logits.cpu(), past_key_values=cache)
+diff --git a/utils/tpu_utils.py b/utils/tpu_utils.py
+new file mode 100644
+index 0000000..e195140
+--- /dev/null
++++ b/utils/tpu_utils.py
+@@ -0,0 +1,121 @@
++"""TorchTPU support for the training script."""
++import math
++import os
++
++import torch
++from torch.optim.optimizer import Optimizer
++from utils.trainer_utils import LionTrainer
++
++
++def tpu_available() -> bool:
++    accelerator = getattr(torch, "accelerator", None)
++    if accelerator is None or not accelerator.is_available():
++        return False
++    return accelerator.current_accelerator().type == "tpu"
++
++
++class MasterWeightAdamW(Optimizer):
++    """The optimizer that the original command really uses, reproduced for one TPU.
++
++    The script asks for Lion, but its DeepSpeed config offloads the optimizer to the CPU, and accelerate 0.33 then
++    replaces the optimizer with `DeepSpeedCPUAdam(optimizer.param_groups)` (Accelerator._prepare_deepspeed). This is
++    AdamW with the Lion parameter group's lr and betas (0.9, 0.95), eps 1e-8 and bias correction.
++
++    DeepSpeed ZeRO accumulates gradients in bf16, casts them to fp32, clips them by their global norm, updates fp32
++    master weights and copies these back to the bf16 parameters. Weight decay is 0 in all scripts and not supported.
++    """
++
++    def __init__(self, params, lr, betas, eps=1e-8, weight_decay=0.0, max_grad_norm=1.0):
++        if weight_decay != 0:
++            raise NotImplementedError("MasterWeightAdamW supports only weight_decay=0")
++        self.max_grad_norm = max_grad_norm
++        self.last_grad_norm = None
++        super().__init__(params, {"lr": lr, "betas": betas, "eps": eps, "weight_decay": weight_decay, "step": 0})
++        self._update = torch.compile(self._update_all, backend="tpu", dynamic=False)
++
++    @staticmethod
++    def _update_all(grads, masters, ms, vs, step_size, bias2, max_grad_norm: float, beta1: float, beta2: float, eps: float):
++        grads = [g.float() for g in grads]
++        norm = torch.stack([g.square().sum() for g in grads]).sum().sqrt()
++        scale = 1.0 / torch.clamp((norm + 1e-6) / max_grad_norm, min=1.0)
++        out = [], [], [], []
++        for g, p, m, v in zip(grads, masters, ms, vs):
++            g = g * scale
++            m = beta1 * m + (1 - beta1) * g
++            v = beta2 * v + (1 - beta2) * g * g
++            p = p - step_size * m / (v.sqrt() * bias2 + eps)
++            for o, t in zip(out, (p, m, v, p.to(torch.bfloat16))):
++                o.append(t)
++        return *out, norm
++
++    @torch.no_grad()
++    def step(self, closure=None):
++        assert closure is None
++        for group in self.param_groups:
++            params = [p for p in group["params"] if p.grad is not None]
++            for p in params:
++                if not self.state[p]:
++                    self.state[p]["master"] = p.detach().float().clone()
++                    self.state[p]["exp_avg"] = torch.zeros_like(p, dtype=torch.float32)
++                    self.state[p]["exp_avg_sq"] = torch.zeros_like(p, dtype=torch.float32)
++            states = [self.state[p] for p in params]
++            group["step"] += 1
++            beta1, beta2 = group["betas"]
++            # Tensors and not Python numbers, so that a new value does not recompile the update
++            scalar = lambda x: torch.tensor(x, dtype=torch.float32, device=params[0].device)
++            masters, ms, vs, new_params, self.last_grad_norm = self._update(
++                [p.grad for p in params], *([s[k] for s in states] for k in ("master", "exp_avg", "exp_avg_sq")),
++                scalar(group["lr"] / (1 - beta1 ** group["step"])), scalar(1 / math.sqrt(1 - beta2 ** group["step"])),
++                self.max_grad_norm, beta1, beta2, group["eps"],
++            )
++            for p, s, w, m, v, n in zip(params, states, masters, ms, vs, new_params):
++                s["master"], s["exp_avg"], s["exp_avg_sq"] = w, m, v
++                p.copy_(n)
++
++
++class _LossOnly(torch.nn.Module):
++    """Returns only the loss, so that the logits are not an output of the compiled graph."""
++
++    def __init__(self, model):
++        super().__init__()
++        self.model = model
++
++    def forward(self, input_ids, attention_mask, labels):
++        return self.model(input_ids=input_ids, attention_mask=attention_mask, labels=labels).loss
++
++
++class TPULionTrainer(LionTrainer):
++    """LionTrainer for one TPU without DeepSpeed: compiled loss, and the optimizer that DeepSpeed effectively runs."""
++
++    def create_optimizer(self):
++        self.optimizer = MasterWeightAdamW(
++            [p for p in self.model.parameters() if p.requires_grad],
++            lr=self.args.learning_rate,
++            betas=(self.args.adam_beta1, self.args.adam_beta2),
++            weight_decay=self.args.weight_decay,
++            max_grad_norm=self.clip_norm,
++        )
++        return self.optimizer
++
++    def __init__(self, *args, **kwargs):
++        super().__init__(*args, **kwargs)
++        # Clipping is part of the optimizer step, as in DeepSpeed. Trainer must not clip a second time.
++        self.clip_norm, self.args.max_grad_norm = self.args.max_grad_norm, 0.0
++        self._loss_fn = None
++
++    def compute_loss(self, model, inputs, return_outputs=False):
++        assert not return_outputs
++        if self._loss_fn is None:
++            self._loss_fn = torch.compile(_LossOnly(model), backend="tpu", dynamic=False)
++        return self._loss_fn(inputs["input_ids"], inputs["attention_mask"], inputs["labels"])
++
++    def log(self, logs, *args, **kwargs):
++        if "loss" in logs and self.optimizer.optimizer.last_grad_norm is not None:
++            logs = {"loss": logs.pop("loss"), "grad_norm": self.optimizer.optimizer.last_grad_norm.item(), **logs}
++        super().log(logs, *args, **kwargs)
++
++    def _save_optimizer_and_scheduler(self, output_dir):
++        # torch.save cannot be relied on for "tpu" tensors, so the state goes to the CPU first
++        state = torch.utils._pytree.tree_map_only(torch.Tensor, lambda t: t.cpu(), self.optimizer.state_dict())
++        torch.save(state, os.path.join(output_dir, "optimizer.pt"))
++        torch.save(self.lr_scheduler.state_dict(), os.path.join(output_dir, "scheduler.pt"))

@@ -1,0 +1,24 @@
+== diag.py
+cpu fp32                           loss 11.26003 |gB| 12.6953 |gA| 0.00000 1s
+tpu compiled nogc nodrop           loss 11.32032 |gB| 13.1501 |gA| 0.00000 relerr 0.2920 worstB 2.364 medB 0.244 26s
+tpu compiled gc nodrop             loss 11.32032 |gB| 13.1483 |gA| 0.00000 relerr 0.2915 worstB 2.352 medB 0.244 21s
+tpu compiled nogc drop             loss 11.32032 |gB| 13.3585 |gA| 0.00000 relerr 0.3279 worstB 2.453 medB 0.285 18s
+tpu compiled gc drop               loss 11.32032 |gB| 13.3066 |gA| 0.00000 relerr 0.3316 worstB 2.456 medB 0.280 21s
+tpu eager nogc nodrop              loss 11.40070 |gB| 14.8426 |gA| 0.00000 relerr 0.6257 worstB 8.069 medB 0.374 2s
+DIAG_DONE
+== diag2.py
+cpu fp32 eager                 loss 2.96686 |gB| 19.937 9s
+tpu fp32 highest               loss 2.96690 |gB| 19.938 relerr 0.000 9s
+tpu bf16 eager                 loss 2.98460 |gB| 10.643 relerr 0.815 5s
+tpu bf16 sdpa                  loss 2.97366 |gB| 10.582 relerr 1.035 4s
+tpu bf16 fp32-scores medium    loss 2.96811 |gB| 20.664 relerr 0.140 4s
+tpu bf16 fp32-scores highest   loss 2.97366 |gB| 16.335 relerr 0.271 4s
+DIAG_DONE
+== diag3.py
+tpu fp32 highest               loss 2.91698 |gB| 110.263 24s
+tpu bf16 eager                 loss 2.92721 |gB| 128.753 relerr 1.735 19s
+tpu bf16 sdpa                  loss 2.91764 |gB| 116.339 relerr 1.489 18s
+== diag4.py
+tpu fp32 highest, flash-like   loss 2.92136 |gB| 8.151 28s
+tpu bf16 flash-like medium     loss 2.92370 |gB| 8.121 relerr 0.077 18s
+tpu bf16 flash-like highest    loss 2.92257 |gB| 8.106 relerr 0.078 19s

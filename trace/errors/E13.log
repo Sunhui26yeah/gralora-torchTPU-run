@@ -1,0 +1,3 @@
+##### occurrence at 2026-12-29T22:31:02Z on tpu: ssh tpu 'bash rundiag.sh diag.py'  # pgrep -f diag.py; kill
+(no output; ssh exit 255)
+
