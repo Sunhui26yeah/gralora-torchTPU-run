@@ -1,0 +1,16 @@
+{
+ "attempt": 1,
+ "type": "smoke",
+ "sha": "e425bce1967e6294a10fc47f40bd0da67cb78b13",
+ "branch": "attempt-1",
+ "pr": 8,
+ "start_utc": "2026-12-29T21:52:20Z",
+ "end_utc": "2026-12-29T21:53:50Z",
+ "exit_code": 1,
+ "wall_time_s": 90.0,
+ "consistency": [],
+ "consistent": "not applicable",
+ "error_first_line": "ImportError: DeepSpeed is not available => install it using `pip3 install deepspeed` or build it from source",
+ "fixes_issue": 7,
+ "opened_issue": 11
+}
