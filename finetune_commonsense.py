@@ -26,6 +26,7 @@ from transformers import AutoModelForCausalLM, AutoTokenizer, set_seed, Trainer 
 from transformers.utils import is_flash_attn_2_available
 from transformers.integrations.deepspeed import is_deepspeed_zero3_enabled
 from utils.trainer_utils import LionTrainer
+from utils.tpu_utils import TPULionTrainer, tpu_available
 
 def train(
     # model/data params
@@ -91,8 +92,15 @@ def train(
         base_model
     ), "Please specify a --base_model, e.g. --base_model='decapoda-research/llama-7b-hf'"
     gradient_accumulation_steps = batch_size // micro_batch_size
+    on_tpu = tpu_available()
+    if on_tpu:
+        assert use_lion and bf16, "The TPU path supports --use_lion with --bf16"
+        os.environ.setdefault("ACCELERATE_TORCH_DEVICE", "tpu")
+        if deepspeed:
+            print(f"TPU: {deepspeed} is not used; TPULionTrainer reproduces what it does on one device")
+            deepspeed = None
 
-    device_map = "auto"
+    device_map = "auto" if not on_tpu else None
     world_size = int(os.environ.get("WORLD_SIZE", 1))
     ddp = world_size != 1
     if ddp:
@@ -220,6 +228,10 @@ def train(
         model = get_peft_model(model, peft_config)
         model.enable_input_require_grads() # https://github.com/huggingface/trl/issues/801
 
+    if on_tpu:
+        # DeepSpeed casts the whole model, including the adapters, to bf16 (engine.py: self.module.bfloat16())
+        model = model.bfloat16().to("tpu")
+
     if gc:
         model.gradient_checkpointing_enable({"use_reentrant": False})
 
@@ -322,7 +334,7 @@ def train(
     
     trainer_class = Trainer
     if use_lion:
-        trainer_class = LionTrainer
+        trainer_class = TPULionTrainer if on_tpu else LionTrainer
     trainer = trainer_class(
         model=model,
         train_dataset=train_data,
