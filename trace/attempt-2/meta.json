@@ -1,0 +1,45 @@
+{
+ "attempt": 2,
+ "type": "smoke",
+ "sha": "8ea292cbae018d47ae44c4d3bd391310e25578ad",
+ "branch": "attempt-2",
+ "pr": 16,
+ "start_utc": "2026-12-29T22:11:33Z",
+ "end_utc": "2026-12-29T22:26:45Z",
+ "exit_code": 0,
+ "wall_time_s": 912.0,
+ "consistency": [
+  {
+   "metric": "training loss, step 1",
+   "tpu": 2.8572,
+   "gpu": 2.8844,
+   "difference": -0.9430037442795615,
+   "threshold": 2,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "training loss, mean of steps 41-50",
+   "tpu": 1.1835900000000001,
+   "gpu": 1.15412,
+   "difference": 2.553460645340182,
+   "threshold": 3,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "pooled accuracy, 80 examples",
+   "tpu": 61.25,
+   "gpu": 66.25,
+   "difference": -5.0,
+   "threshold": 10,
+   "unit": "points",
+   "pass": true
+  }
+ ],
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": 11,
+ "opened_issue": 17,
+ "note": "The pre-defined smoke check passes, but the attempt is classified as failed: the grad norm is 119.2 on the TPU and 6.90 on the GPU at step 1 (issue 17)."
+}

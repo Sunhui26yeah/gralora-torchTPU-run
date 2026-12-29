@@ -19,6 +19,9 @@ from tqdm import tqdm
 from transformers import GenerationConfig, AutoModelForCausalLM, AutoTokenizer, set_seed
 set_seed(42)
 
+from utils.tpu_utils import tpu_available
+ON_TPU = tpu_available()
+
 if torch.cuda.is_available():
     device = "cuda"
 else:
@@ -209,7 +212,7 @@ def load_model(args) -> tuple:
 
     model = AutoModelForCausalLM.from_pretrained(
         base_model,
-        device_map="auto",
+        device_map="auto" if not ON_TPU else None,
         attn_implementation="eager",
         torch_dtype=torch.bfloat16 if args.bf16 else torch.float16 if args.fp16 else torch.float32,
     )
@@ -229,6 +232,12 @@ def load_model(args) -> tuple:
     if peft_model:
         model = PeftModel.from_pretrained(model, peft_model)
     model.eval()
+    if ON_TPU:
+        # The adapters are fp32 here; the TPU default would multiply them in bf16
+        torch.set_float32_matmul_precision("highest")
+        from utils.tpu_generate import TPUGenerationProxy
+        model = model.to("tpu")
+        return tokenizer, TPUGenerationProxy(model, model.get_base_model() if peft_model else model)
     if torch.__version__ >= "2" and sys.platform != "win32":
         model = torch.compile(model)
             

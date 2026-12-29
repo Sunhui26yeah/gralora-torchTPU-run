@@ -1,0 +1,362 @@
+[
+    {
+        "instruction": "Please choose the correct answer to the question: A person wants to start saving money so that they can afford a nice vacation at the end of the year. After looking over their budget and expenses, they decide the best way to save money is to\n\nAnswer1: make more phone calls Answer2: quit eating lunch out Answer3: buy less with monopoly money Answer4: have lunch with friends\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: There is most likely going to be fog around:\n\nAnswer1: a marsh Answer2: a tundra Answer3: the plains Answer4: a desert\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Predators eat\n\nAnswer1: lions Answer2: humans Answer3: bunnies Answer4: grass\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Oak tree seeds are planted and a sidewalk is paved right next to that spot, until eventually, the tree is tall and the roots must extend past the sidewalk, which means\n\nAnswer1: roots may be split Answer2: roots may begin to die Answer3: parts may break the concrete Answer4: roots may fall apart\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: An electric car runs on electricity via\n\nAnswer1: gasoline Answer2: a power station Answer3: electrical conductors Answer4: fuel\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: As the rain forest is deforested the atmosphere will increase with\n\nAnswer1: oxygen Answer2: nitrogen Answer3: carbon Answer4: rain\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: an electric car contains a motor that runs on\n\nAnswer1: gas Answer2: hydrogen Answer3: ions Answer4: plutonium\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: The middle of the day usually involves the bright star nearest to the earth to be straight overhead why?\n\nAnswer1: moons gravity Answer2: human planet rotation Answer3: global warming Answer4: moon rotation\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: The summer solstice in the northern hemisphere is four months before\n\nAnswer1: May Answer2: July Answer3: April Answer4: October\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: The main component in dirt is\n\nAnswer1: microorganisms Answer2: broken stones Answer3: pollution Answer4: bacteria\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: It's easier for human's to survive in:\n\nAnswer1: a cave Answer2: the ocean. Answer3: a town Answer4: alone\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: A cactus stem is used to store\n\nAnswer1: fruit Answer2: liquid Answer3: food Answer4: spines\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: A red-tailed hawk is searching for prey. It is most likely to swoop down on\n\nAnswer1: an eagle Answer2: a cow Answer3: a gecko Answer4: a deer\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: The chance of wildfires is increased by\n\nAnswer1: parched foliage Answer2: torrential rain Answer3: lush foliage Answer4: careful fire maintenance\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: A positive effect of burning biofuel is\n\nAnswer1: shortage of crops for the food supply Answer2: an increase in air pollution Answer3: powering the lights in a home Answer4: deforestation in the amazon to make room for crops\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: As gasoline costs rise, alternative fuels are being used, which means that\n\nAnswer1: wind power will be expensive Answer2: gas costs will rise Answer3: oil costs will be maintained Answer4: gasoline will be needed less\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: A person wants to be able to have more natural power in their home. They choose to cease using a traditional electric company to source this electricity, and so decide to install\n\nAnswer1: sun grafts Answer2: sunlight shields Answer3: panels collecting sunlight Answer4: solar bees\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: A Mola Mola might live where?\n\nAnswer1: Lake Michigan Answer2: The Mississippi River Answer3: Bay of Bengal Answer4: Lake Eerie\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Which requires energy to move?\n\nAnswer1: weasel Answer2: willow Answer3: mango Answer4: poison ivy\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: An animal that only eats plants is a\n\nAnswer1: rat Answer2: moth Answer3: chimpanzee Answer4: pig\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: There was a lot more water vapor in the air when we went on a trip to\n\nAnswer1: Hanoi Answer2: Athens Answer3: Baghdad Answer4: Phoenix\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: An example of conservation is avoiding the use of\n\nAnswer1: gasoline Answer2: air Answer3: snow Answer4: clothes\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: What can feathers on Spheniscidae be used for?\n\nAnswer1: keeping warm Answer2: flying Answer3: sleeping Answer4: eating\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Overpopulation can cause\n\nAnswer1: More fresh water for people to drink Answer2: Lower Life Expectancy in Countries Answer3: More food for more people Answer4: More space for places to people to live\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Shining a light through a diamond can\n\nAnswer1: make a lot of bright lights shine Answer2: summon a brilliant wave of color Answer3: heat up a room Answer4: make a lot of money\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: If you were attacked by a shark and had to punch it sharply where it pulls in air from, you'd use your hand to make contact with\n\nAnswer1: its snout Answer2: its gills Answer3: its nose Answer4: its belly\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: which of these would stop a car quicker?\n\nAnswer1: a wheel with wet brake pads Answer2: a wheel without brake pads Answer3: a wheel with worn brake pads Answer4: a wheel with dry brake pads\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: what system is needed for a body to get its needed supply of the gas humans breathe in?\n\nAnswer1: the circulatory system Answer2: the digestive system Answer3: the school system Answer4: central nervous system\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Every evening a child can look into the night sky and see that the moon is\n\nAnswer1: gone Answer2: breaking Answer3: falling Answer4: moving upwards\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: When it's flying, a plane has no friction with the\n\nAnswer1: wings Answer2: ground Answer3: air Answer4: clouds\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: To grow plants require\n\nAnswer1: acid rain Answer2: pesticides Answer3: shafts of sunlight Answer4: moonbeam rays\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer3",
+        "answer": "answer3",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: What is the best way to guess a babies eye color?\n\nAnswer1: The surroundings they are born in. Answer2: Their parents usual diet. Answer3: Just take a random guess. Answer4: The genealogy records of their family.\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: What animal eats plants?\n\nAnswer1: eagles Answer2: robins Answer3: owls Answer4: leopards\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Which of these is a hypothesis?\n\nAnswer1: The ice caps will completely melt if global warming continues Answer2: The earth is round Answer3: The earth revolves around the sun Answer4: Gravity causes objects to fall\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: What explains the characteristic lunar formations?\n\nAnswer1: remains of ancient ponds Answer2: many collisions that have occured Answer3: volcanic explosions over millions of years Answer4: sink holes due to the moons porous nature\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer2",
+        "answer": "answer2",
+        "output_pred": "the correct answer is answer3",
+        "pred": "answer3",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Tadpoles start their lives as\n\nAnswer1: Water animals Answer2: Frogs Answer3: Ants Answer4: College Students\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer2",
+        "pred": "answer2",
+        "flag": false
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: If a person puts out four apples around their home on the same day, the molecules in which apple would be moving the most rapidly?\n\nAnswer1: the apple sitting on a sunny sidewalk Answer2: the apple in the freezer Answer3: the apple sitting on the shaded stoop Answer4: the apple in a closet\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: What is used for sensing visual things?\n\nAnswer1: nerves Answer2: tibia Answer3: nostril Answer4: cornea\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: They studied the soil by using\n\nAnswer1: plants Answer2: a telescope Answer3: roots Answer4: a microscope\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer4",
+        "answer": "answer4",
+        "output_pred": "the correct answer is answer4",
+        "pred": "answer4",
+        "flag": true
+    },
+    {
+        "instruction": "Please choose the correct answer to the question: Bill's arm got cold when he put it inside the\n\nAnswer1: refrigerator Answer2: room Answer3: jacket Answer4: oven\n\nAnswer format: answer1/answer2/answer3/answer4",
+        "input": "",
+        "output": "the correct answer is answer1",
+        "answer": "answer1",
+        "output_pred": "the correct answer is answer1",
+        "pred": "answer1",
+        "flag": true
+    }
+]
