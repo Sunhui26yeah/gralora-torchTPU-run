@@ -1,0 +1,53 @@
+{
+ "attempt": 6,
+ "type": "full",
+ "sha": "e955add03a7ae19d90ac783238ee5b6584b0c135",
+ "branch": "attempt-6",
+ "pr": 27,
+ "start_utc": "2026-12-29T23:28:23Z",
+ "end_utc": "2026-12-30T02:32:07Z",
+ "exit_code": 0,
+ "wall_time_s": 11024.0,
+ "consistency": [
+  {
+   "metric": "ARC-Challenge accuracy",
+   "tpu": 78.24232081911263,
+   "gpu": 76.96245733788396,
+   "difference": 1.2798634812286735,
+   "threshold": 2.3,
+   "unit": "points",
+   "pass": true
+  },
+  {
+   "metric": "openbookqa accuracy",
+   "tpu": 83.0,
+   "gpu": 83.2,
+   "difference": -0.20000000000000284,
+   "threshold": 3.2,
+   "unit": "points",
+   "pass": true
+  },
+  {
+   "metric": "training loss, mean of last 10% of steps",
+   "tpu": 0.9605960451977401,
+   "gpu": 0.9601418079096045,
+   "difference": 0.04730939579900223,
+   "threshold": 2,
+   "unit": "% relative",
+   "pass": true
+  },
+  {
+   "metric": "training loss, mean abs. relative difference over 50-step windows",
+   "tpu": null,
+   "gpu": null,
+   "difference": 0.03848187406249029,
+   "threshold": 3,
+   "unit": "% relative",
+   "pass": true
+  }
+ ],
+ "consistent": true,
+ "error_first_line": null,
+ "fixes_issue": 26,
+ "opened_issue": null
+}

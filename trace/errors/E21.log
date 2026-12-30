@@ -1,0 +1,18 @@
+##### occurrence at 2026-12-29T22:01:14Z on gpu: GPU smoke, second try: launch script, see command.sh next to ~/gralora/failed/smoke_2_micro8_stopped
+[WARNING] DeepSpeed Op Builder: Installed CUDA version 12.9 does not match the version torch was compiled with 12.1. Detected `DS_SKIP_CUDA_CHECK=1`
+(1 matching lines in this run; the complete output is in ~/gralora/failed/smoke_2_micro8_stopped; first lines below)
+max_steps is given, it will override any value given in num_train_epochs
+[93m [WARNING] [0m DeepSpeed Op Builder: Installed CUDA version 12.9 does not match the version torch was compiled with 12.1.Detected `DS_SKIP_CUDA_CHECK=1`: Allowing this combination of CUDA, but it may result in unexpected behavior.
+Using /home/user/.cache/torch_extensions/py310_cu121 as PyTorch extensions root...
+##### occurrence at 2026-12-29T22:07:37Z on gpu: GPU smoke run: launch script, see command.sh next to trace/gpu_smoke/run.log
+[WARNING] DeepSpeed Op Builder: Installed CUDA version 12.9 does not match the version torch was compiled with 12.1. Detected `DS_SKIP_CUDA_CHECK=1`
+(1 matching lines in this run; the complete output is in trace/gpu_smoke/run.log; first lines below)
+max_steps is given, it will override any value given in num_train_epochs
+[93m [WARNING] [0m DeepSpeed Op Builder: Installed CUDA version 12.9 does not match the version torch was compiled with 12.1.Detected `DS_SKIP_CUDA_CHECK=1`: Allowing this combination of CUDA, but it may result in unexpected behavior.
+Using /home/user/.cache/torch_extensions/py310_cu121 as PyTorch extensions root...
+##### occurrence at 2026-12-29T23:06:13Z on gpu: GPU full run: launch script, see command.sh next to trace/gpu_full/run.log
+[WARNING] DeepSpeed Op Builder: Installed CUDA version 12.9 does not match the version torch was compiled with 12.1. Detected `DS_SKIP_CUDA_CHECK=1`
+(1 matching lines in this run; the complete output is in trace/gpu_full/run.log; first lines below)
+[2026-12-29 23:06:44,563] [INFO] [comm.py:668:init_distributed] Initializing TorchBackend in DeepSpeed with backend nccl
+[93m [WARNING] [0m DeepSpeed Op Builder: Installed CUDA version 12.9 does not match the version torch was compiled with 12.1.Detected `DS_SKIP_CUDA_CHECK=1`: Allowing this combination of CUDA, but it may result in unexpected behavior.
+Using /home/user/.cache/torch_extensions/py310_cu121 as PyTorch extensions root...

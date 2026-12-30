@@ -1,0 +1,3 @@
+##### occurrence at 2026-12-30T10:16:05Z on local: python3 bin/collect.py attempt 6 full e955add 27 26 - -
+rsync: ssh: connect to host port 22: Operation timed out; CalledProcessError exit status 255
+

@@ -1,0 +1,53 @@
+### TRAIN_START 2026-12-29T23:27:02Z
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798586824.988677    7767 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/huisun/gralora/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798586826.308307    7767 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798586826.309808    7767 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+TPU: /home/huisun/gralora/repo/scripts/config/deepspeed/deepspeed_config_zero2_lion.json is not used; TPULionTrainer reproduces what it does on one device
+I0000 00:00:1798586827.339666    7767 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798586827.756601    7767 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+Qwen2ForCausalLM(
+  (model): Qwen2Model(
+    (embed_tokens): Embedding(151936, 1536)
+    (layers): ModuleList(
+      (0-27): 28 x Qwen2DecoderLayer(
+        (self_attn): Qwen2Attention(
+          (q_proj): Linear(in_features=1536, out_features=1536, bias=True)
+          (k_proj): Linear(in_features=1536, out_features=256, bias=True)
+          (v_proj): Linear(in_features=1536, out_features=256, bias=True)
+          (o_proj): Linear(in_features=1536, out_features=1536, bias=False)
+          (rotary_emb): Qwen2RotaryEmbedding()
+        )
+        (mlp): Qwen2MLP(
+          (gate_proj): Linear(in_features=1536, out_features=8960, bias=False)
+          (up_proj): Linear(in_features=1536, out_features=8960, bias=False)
+          (down_proj): Linear(in_features=8960, out_features=1536, bias=False)
+          (act_fn): SiLU()
+        )
+        (input_layernorm): Qwen2RMSNorm()
+        (post_attention_layernorm): Qwen2RMSNorm()
+      )
+    )
+    (norm): Qwen2RMSNorm()
+  )
+  (lm_head): Linear(in_features=1536, out_features=151936, bias=False)
+)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/huisun/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+https://symbolize.stripped_domain/r/?trace=7e35f0113cce,7e35f00424af&map= 
+*** SIGTERM received by PID 7767 (TID 7767) on cpu 0, si_code=0, from PID 7954; stack trace: ***
+PC: @     0x7e35f0113cce  (unknown)  fstatat64
+    @     0x7e3585f2e2da       1888  FailureSignalHandler()
+    @     0x7e35f00424b0  (unknown)  (unknown)
+https://symbolize.stripped_domain/r/?trace=7e35f0113cce,7e3585f2e2d9,7e35f00424af&map= 
+E1229 23:27:11.947899    7767 coredump_hook.cc:248] RAW: Remote crash gathering disabled for SIGTERM.
+E1229 23:27:12.516935    7767 process_state.cc:952] RAW: Raising signal 15 with default behavior
+Terminated
+### TRAIN_FAILED 143 2026-12-29T23:27:12Z

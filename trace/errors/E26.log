@@ -1,0 +1,12 @@
+##### occurrence at 2026-12-29T23:06:50Z on tpu: attempt 4 (PR #23): launch script, see command.sh next to trace/attempt-4/run.log
+UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower
+(1 matching lines in this run; the complete output is in trace/attempt-4/run.log; first lines below)
+  tokens.to(dev), cache.valid.to(dev), pos.to(dev), position_ids.to(dev), cache.beam_idx.to(dev),
+/home/user/gralora/venv/lib/python3.12/site-packages/torch/_ops.py:916: UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return self._op(*args, **kwargs)
+##### occurrence at 2026-12-29T23:28:23Z on tpu: attempt 6 (PR #27): launch script, see command.sh next to trace/attempt-6/run.log
+UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower
+(1 matching lines in this run; the complete output is in trace/attempt-6/run.log; first lines below)
+ 15%|█▍        | 170/1172 [01:16<02:26,  6.84it/s]Setting `pad_token_id` to `eos_token_id`:151643 for open-end generation.
+/home/user/gralora/venv/lib/python3.12/site-packages/torch/_ops.py:916: UserWarning: //TorchTpu/Performance// TPU is using HIGHEST precision as requested, but performance may be significantly lower. Consider using torch.set_float32_matmul_precision('medium') for better performance. (Triggered internally at csrc/ops/precision_context.cc:84.)
+  return self._op(*args, **kwargs)

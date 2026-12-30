@@ -1,0 +1,44 @@
+##### occurrence at 2026-12-29T21:54:29Z on gpu: GPU smoke, first try: launch script, see command.sh next to ~/gralora/failed/smoke_1
+FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead
+(2 matching lines in this run; the complete output is in ~/gralora/failed/smoke_1; first lines below)
+### TRAIN_START 2026-12-29T21:54:29Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+##### occurrence at 2026-12-29T22:01:14Z on gpu: GPU smoke, second try: launch script, see command.sh next to ~/gralora/failed/smoke_2_micro8_stopped
+FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead
+(2 matching lines in this run; the complete output is in ~/gralora/failed/smoke_2_micro8_stopped; first lines below)
+### TRAIN_START 2026-12-29T22:01:15Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+##### occurrence at 2026-12-29T22:06:26Z on gpu: GPU smoke, third try: launch script, see command.sh next to ~/gralora/failed/smoke_3_port
+FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead
+(1 matching lines in this run; the complete output is in ~/gralora/failed/smoke_3_port; first lines below)
+### TRAIN_START 2026-12-29T22:06:26Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+##### occurrence at 2026-12-29T22:07:37Z on gpu: GPU smoke run: launch script, see command.sh next to trace/gpu_smoke/run.log
+FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead
+(4 matching lines in this run; the complete output is in trace/gpu_smoke/run.log; first lines below)
+### TRAIN_START 2026-12-29T22:07:37Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+### EVAL_START ARC-Challenge 2026-12-29T22:26:45Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+### EVAL_START openbookqa 2026-12-29T22:27:32Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+##### occurrence at 2026-12-29T23:06:13Z on gpu: GPU full run: launch script, see command.sh next to trace/gpu_full/run.log
+FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead
+(2 matching lines in this run; the complete output is in trace/gpu_full/run.log; first lines below)
+### TRAIN_START 2026-12-29T23:06:13Z
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]

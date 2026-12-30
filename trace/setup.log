@@ -1,0 +1,901 @@
+# Setup steps on both VMs, in order of start time. Outputs are complete; progress bars are reduced to their last state.
+
+########## 2026-12-29T21:46:39Z | gpu-vm | setup 1 (failed: E3, no ensurepip)
+$ bash setup.sh && bash data.sh GraLoRA
++ mkdir -p /home/user/gralora
++ cd /home/user/gralora
++ python3 -m venv venv
+The virtual environment was not created successfully because ensurepip is not
+available.  On Debian/Ubuntu systems, you need to install the python3-venv
+package using the following command.
+
+    apt install python3.10-venv
+
+You may need to use sudo with that command.  After installing the python3-venv
+package, recreate your virtual environment.
+
+Failing command: /home/user/gralora/venv/bin/python3
+
++ python3 -m pip install --user virtualenv
+/usr/bin/python3: No module named pip
++ . venv/bin/activate
+setup.sh: line 4: venv/bin/activate: No such file or directory
++ git clone -q https://github.com/SqueezeBits/GraLoRA.git GraLoRA
++ cd GraLoRA
++ git rev-parse HEAD
+853e7c9b0d5c7eaa01767566ab53c14ef5479c5a
++ pip install -q -U 'pip<25' 'setuptools<70' wheel
+setup.sh: line 6: pip: command not found
++ echo SETUP_FAILED
+SETUP_FAILED
++ exit 1
+
+
+########## 2026-12-29T21:46:40Z | tpu-vm | setup 1 = attempt 0 (failed: E5, E6)
+$ bash setup.sh && bash data.sh repo   # script: trace/attempt-0/command.sh
++ mkdir -p /home/user/gralora
++ cd /home/user/gralora
++ python3.12 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/gralora/venv
+++ VIRTUAL_ENV=/home/user/gralora/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/gralora/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ git clone -q https://github.com/Sunhui26yeah/gralora-torchTPU-run.git repo
++ cd repo
++ git rev-parse HEAD
+d03641296980077040ca45b433f9eef562ab6f40
++ pip install -q -U pip setuptools wheel
++ pip install -q torch_tpu==0.3.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ pip install -q transformers==4.43.3 accelerate==0.33.0 datasets==2.18.0 numpy==1.26.4 'fsspec[http]==2023.9.2' fire tqdm sentencepiece protobuf wandb
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+torch-tpu 0.3.0 requires numpy>=2, but you have numpy 1.26.4 which is incompatible.
++ pip install -q --no-deps -e ./peft --config-settings editable_mode=compat
+  /tmp/pip-build-env-xnr2aeln/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-xnr2aeln/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-xnr2aeln/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-xnr2aeln/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:375: BuildBackendWarning: Compat editable installs
+  !!
+  
+          ********************************************************************************
+          The 'compat' editable mode is transitional and will be removed
+          in future versions of `setuptools`.
+          Please adapt your code accordingly to use either the 'strict' or the
+          'lenient' modes.
+  
+          See https://setuptools.pypa.io/en/latest/userguide/development_mode.html for details.
+          ********************************************************************************
+  
+  !!
+    mode = _EditableMode.convert(self.mode)
++ python -c 'import torch,transformers,accelerate,peft; print(torch.__version__,transformers.__version__,accelerate.__version__,peft.__file__); x=torch.ones(3,device='\''tpu'\''); print((x+1).cpu())'
+Traceback (most recent call last):
+  File "/home/user/gralora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3561, in _import_device_backends
+    entrypoint = backend_extension.load()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/metadata/__init__.py", line 205, in load
+    module = import_module(match.group('module'))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1310, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "<frozen importlib._bootstrap>", line 1387, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 1360, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 1331, in _find_and_load_unlocked
+  File "<frozen importlib._bootstrap>", line 935, in _load_unlocked
+  File "<frozen importlib._bootstrap_external>", line 999, in exec_module
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "/home/user/gralora/venv/lib/python3.12/site-packages/torch_tpu/__init__.py", line 35, in <module>
+    from torch_tpu import _loader as _  # pylint: disable=g-import-not-at-top  # noqa: F401
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/gralora/venv/lib/python3.12/site-packages/torch_tpu/_loader.py", line 45, in <module>
+    from torch_tpu._internal import env
+  File "/home/user/gralora/venv/lib/python3.12/site-packages/torch_tpu/_versioned_so_loader.py", line 213, in create_module
+    return self._real_loader.create_module(spec)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ImportError: /home/user/gralora/venv/lib/python3.12/site-packages/torch_tpu/_internal/../csrc/common/glue_2_15_0/libpywrap_2_15_0_common.so: undefined symbol: _ZNK4c10d4Work16getCompletionKeyEv
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/user/gralora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3608, in <module>
+    _import_device_backends()
+  File "/home/user/gralora/venv/lib/python3.12/site-packages/torch/__init__.py", line 3565, in _import_device_backends
+    raise RuntimeError(
+RuntimeError: Failed to load the backend extension: torch_tpu. You can disable extension auto-loading with TORCH_DEVICE_BACKEND_AUTOLOAD=0.
++ echo SETUP_FAILED
+SETUP_FAILED
++ exit 1
+
+
+########## 2026-12-29T21:48:36Z | gpu-vm | setup 2 (failed: E4, apt package list out of date)
+$ sudo apt-get install -y python3.10-venv python3-dev build-essential && python3 -m venv venv && ...
++ mkdir -p /home/user/gralora
++ cd /home/user/gralora
++ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3.10-venv python3-dev build-essential
+Reading package lists...
+Building dependency tree...
+Reading state information...
+Package build-essential is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+
+E: Package 'build-essential' has no installation candidate
++ . venv/bin/activate
+setup.sh: line 4: venv/bin/activate: No such file or directory
++ git clone -q https://github.com/SqueezeBits/GraLoRA.git GraLoRA
++ cd GraLoRA
++ git rev-parse HEAD
+853e7c9b0d5c7eaa01767566ab53c14ef5479c5a
++ pip install -q -U 'pip<25' 'setuptools<70' wheel
+setup.sh: line 6: pip: command not found
++ echo SETUP_FAILED
+SETUP_FAILED
++ exit 1
+
+
+########## 2026-12-29T21:49:20Z | gpu-vm | setup 3 (succeeded, with dataset and model downloads)
+$ sudo apt-get update -q && sudo apt-get install -y ... && bash setup.sh && bash data.sh GraLoRA
++ mkdir -p /home/user/gralora
++ cd /home/user/gralora
++ sudo apt-get update -q
+Get:1 file:/var/cudnn-local-repo-ubuntu2404-9.13.0  InRelease [1572 B]
+Get:1 file:/var/cudnn-local-repo-ubuntu2404-9.13.0  InRelease [1572 B]
+Get:2 https://nvidia.github.io/libnvidia-container/stable/deb/amd64  InRelease [1477 B]
+Get:3 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy InRelease [270 kB]
+Hit:4 http://packages.cloud.google.com/apt apt-transport-artifact-registry-stable InRelease
+Get:5 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates InRelease [128 kB]
+Get:6 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports InRelease [127 kB]
+Get:7 http://security.ubuntu.com/ubuntu jammy-security InRelease [129 kB]
+Hit:8 https://us-apt.pkg.dev/projects/gce-ai-infra gpudirect-gib-apt InRelease
+Get:9 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 Packages [1395 kB]
+Hit:10 https://ppa.launchpadcontent.net/cloud-images/google-cloud/ubuntu jammy InRelease
+Get:11 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main Translation-en [510 kB]
+Get:12 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 c-n-f Metadata [30.3 kB]
+Get:13 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/restricted amd64 Packages [129 kB]
+Get:14 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/restricted Translation-en [18.6 kB]
+Get:15 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/restricted amd64 c-n-f Metadata [488 B]
+Get:16 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/universe amd64 Packages [14.1 MB]
+Get:17 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/universe Translation-en [5652 kB]
+Get:18 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/universe amd64 c-n-f Metadata [286 kB]
+Get:19 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/multiverse amd64 Packages [217 kB]
+Get:20 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/multiverse Translation-en [112 kB]
+Get:21 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/multiverse amd64 c-n-f Metadata [8372 B]
+Get:22 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 Packages [4135 kB]
+Get:23 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main Translation-en [605 kB]
+Get:24 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 c-n-f Metadata [20.1 kB]
+Get:25 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 Packages [7116 kB]
+Get:26 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/restricted Translation-en [1363 kB]
+Get:27 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/restricted amd64 c-n-f Metadata [584 B]
+Get:28 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 Packages [1330 kB]
+Get:29 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/universe Translation-en [342 kB]
+Get:30 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 c-n-f Metadata [30.8 kB]
+Get:31 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 Packages [86.7 kB]
+Get:32 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/multiverse Translation-en [16.4 kB]
+Get:33 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/multiverse amd64 c-n-f Metadata [756 B]
+Get:34 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/main amd64 Packages [95.1 kB]
+Get:35 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/main Translation-en [11.4 kB]
+Get:36 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/main amd64 c-n-f Metadata [412 B]
+Get:37 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/restricted amd64 c-n-f Metadata [116 B]
+Get:38 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 Packages [33.6 kB]
+Get:39 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/universe Translation-en [16.9 kB]
+Get:40 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/universe amd64 c-n-f Metadata [676 B]
+Get:41 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-backports/multiverse amd64 c-n-f Metadata [116 B]
+Get:42 http://security.ubuntu.com/ubuntu jammy-security/main amd64 Packages [3874 kB]
+Get:43 http://security.ubuntu.com/ubuntu jammy-security/main Translation-en [539 kB]
+Get:44 http://security.ubuntu.com/ubuntu jammy-security/restricted amd64 Packages [6853 kB]
+Get:45 http://security.ubuntu.com/ubuntu jammy-security/restricted Translation-en [1317 kB]
+Get:46 http://security.ubuntu.com/ubuntu jammy-security/universe amd64 Packages [1101 kB]
+Get:47 http://security.ubuntu.com/ubuntu jammy-security/universe Translation-en [256 kB]
+Fetched 52.2 MB in 8s (6791 kB/s)
+Reading package lists...
+W: http://packages.cloud.google.com/apt/dists/apt-transport-artifact-registry-stable/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
+W: https://us-apt.pkg.dev/projects/gce-ai-infra/dists/gpudirect-gib-apt/InRelease: Key is stored in legacy trusted.gpg keyring (/etc/apt/trusted.gpg), see the DEPRECATION section in apt-key(8) for details.
++ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -q python3.10-venv python3-dev build-essential
+Reading package lists...
+Building dependency tree...
+Reading state information...
+The following additional packages will be installed:
+  bzip2 cpp cpp-11 dpkg-dev fakeroot g++ g++-11 gcc gcc-11 gcc-11-base
+  javascript-common libalgorithm-diff-perl libalgorithm-diff-xs-perl
+  libalgorithm-merge-perl libasan6 libdpkg-perl libexpat1 libexpat1-dev
+  libfakeroot libfile-fcntllock-perl libgcc-11-dev libjs-jquery
+  libjs-sphinxdoc libjs-underscore libpython3-dev libpython3.10-dev
+  libstdc++-11-dev libtsan0 lto-disabled-list make python3-pip-whl
+  python3-setuptools-whl python3.10-dev zlib1g-dev
+Suggested packages:
+  bzip2-doc cpp-doc gcc-11-locales debian-keyring g++-multilib g++-11-multilib
+  gcc-11-doc gcc-multilib autoconf automake libtool flex bison gdb gcc-doc
+  gcc-11-multilib apache2 | lighttpd | httpd bzr libstdc++-11-doc make-doc
+The following NEW packages will be installed:
+  build-essential bzip2 cpp cpp-11 dpkg-dev fakeroot g++ g++-11 gcc gcc-11
+  gcc-11-base javascript-common libalgorithm-diff-perl
+  libalgorithm-diff-xs-perl libalgorithm-merge-perl libasan6 libdpkg-perl
+  libexpat1-dev libfakeroot libfile-fcntllock-perl libgcc-11-dev libjs-jquery
+  libjs-sphinxdoc libjs-underscore libpython3-dev libpython3.10-dev
+  libstdc++-11-dev libtsan0 lto-disabled-list make python3-dev python3-pip-whl
+  python3-setuptools-whl python3.10-dev python3.10-venv zlib1g-dev
+The following packages will be upgraded:
+  libexpat1
+1 upgraded, 36 newly installed, 0 to remove and 57 not upgraded.
+Need to get 61.2 MB of archives.
+After this operation, 193 MB of additional disk space will be used.
+Get:1 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1 amd64 2.4.7-1ubuntu0.14 [105 kB]
+Get:2 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11-base amd64 11.4.0-1ubuntu1~22.04.5 [20.6 kB]
+Get:3 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 cpp-11 amd64 11.4.0-1ubuntu1~22.04.5 [10000 kB]
+Get:4 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 cpp amd64 4:11.2.0-1ubuntu1 [27.7 kB]
+Get:5 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libasan6 amd64 11.4.0-1ubuntu1~22.04.5 [2283 kB]
+Get:6 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libtsan0 amd64 11.4.0-1ubuntu1~22.04.5 [2259 kB]
+Get:7 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libgcc-11-dev amd64 11.4.0-1ubuntu1~22.04.5 [2517 kB]
+Get:8 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 gcc-11 amd64 11.4.0-1ubuntu1~22.04.5 [20.1 MB]
+Get:9 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 gcc amd64 4:11.2.0-1ubuntu1 [5112 B]
+Get:10 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libstdc++-11-dev amd64 11.4.0-1ubuntu1~22.04.5 [2101 kB]
+Get:11 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 g++-11 amd64 11.4.0-1ubuntu1~22.04.5 [11.4 MB]
+Get:12 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 g++ amd64 4:11.2.0-1ubuntu1 [1412 B]
+Get:13 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 make amd64 4.3-4.1build1 [180 kB]
+Get:14 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libdpkg-perl all 1.21.1ubuntu2.7 [237 kB]
+Get:15 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 bzip2 amd64 1.0.8-5ubuntu0.1 [34.8 kB]
+Get:16 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 lto-disabled-list all 24 [12.5 kB]
+Get:17 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 dpkg-dev all 1.21.1ubuntu2.7 [922 kB]
+Get:18 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 build-essential amd64 12.9ubuntu3 [4744 B]
+Get:19 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libfakeroot amd64 1.28-1ubuntu1 [31.5 kB]
+Get:20 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 fakeroot amd64 1.28-1ubuntu1 [60.4 kB]
+Get:21 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 javascript-common all 11+nmu1 [5936 B]
+Get:22 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libalgorithm-diff-perl all 1.201-1 [41.8 kB]
+Get:23 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libalgorithm-diff-xs-perl amd64 0.04-6build3 [11.9 kB]
+Get:24 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libalgorithm-merge-perl all 0.08-3 [12.0 kB]
+Get:25 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libexpat1-dev amd64 2.4.7-1ubuntu0.14 [157 kB]
+Get:26 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libfile-fcntllock-perl amd64 0.22-3build7 [33.9 kB]
+Get:27 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libjs-jquery all 3.6.0+dfsg+~3.5.13-1 [321 kB]
+Get:28 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libjs-underscore all 1.13.2~dfsg-2 [118 kB]
+Get:29 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy/main amd64 libjs-sphinxdoc all 4.3.2-1 [139 kB]
+Get:30 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 zlib1g-dev amd64 1:1.2.11.dfsg-2ubuntu9.2 [164 kB]
+Get:31 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3.10-dev amd64 3.10.12-1~22.04.19 [4766 kB]
+Get:32 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 libpython3-dev amd64 3.10.6-1~22.04.1 [7064 B]
+Get:33 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3.10-dev amd64 3.10.12-1~22.04.19 [508 kB]
+Get:34 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/main amd64 python3-dev amd64 3.10.6-1~22.04.1 [26.0 kB]
+Get:35 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-pip-whl all 22.0.2+dfsg-1ubuntu0.7 [1683 kB]
+Get:36 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3-setuptools-whl all 59.6.0-1.2ubuntu0.22.04.4 [790 kB]
+Get:37 http://us-east4.gce.archive.ubuntu.com/ubuntu jammy-updates/universe amd64 python3.10-venv amd64 3.10.12-1~22.04.19 [5726 B]
+Fetched 61.2 MB in 1s (84.0 MB/s)
+(Reading database ... 
+(Reading database ... 5%
+(Reading database ... 10%
+(Reading database ... 15%
+(Reading database ... 20%
+(Reading database ... 25%
+(Reading database ... 30%
+(Reading database ... 35%
+(Reading database ... 40%
+(Reading database ... 45%
+(Reading database ... 50%
+(Reading database ... 55%
+(Reading database ... 60%
+(Reading database ... 65%
+(Reading database ... 70%
+(Reading database ... 75%
+(Reading database ... 80%
+(Reading database ... 85%
+(Reading database ... 90%
+(Reading database ... 95%
+(Reading database ... 100%
+(Reading database ... 71614 files and directories currently installed.)
+Preparing to unpack .../00-libexpat1_2.4.7-1ubuntu0.14_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.14) over (2.4.7-1ubuntu0.13) ...
+Selecting previously unselected package gcc-11-base:amd64.
+Preparing to unpack .../01-gcc-11-base_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking gcc-11-base:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package cpp-11.
+Preparing to unpack .../02-cpp-11_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking cpp-11 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package cpp.
+Preparing to unpack .../03-cpp_4%3a11.2.0-1ubuntu1_amd64.deb ...
+Unpacking cpp (4:11.2.0-1ubuntu1) ...
+Selecting previously unselected package libasan6:amd64.
+Preparing to unpack .../04-libasan6_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking libasan6:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package libtsan0:amd64.
+Preparing to unpack .../05-libtsan0_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking libtsan0:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package libgcc-11-dev:amd64.
+Preparing to unpack .../06-libgcc-11-dev_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking libgcc-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package gcc-11.
+Preparing to unpack .../07-gcc-11_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking gcc-11 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package gcc.
+Preparing to unpack .../08-gcc_4%3a11.2.0-1ubuntu1_amd64.deb ...
+Unpacking gcc (4:11.2.0-1ubuntu1) ...
+Selecting previously unselected package libstdc++-11-dev:amd64.
+Preparing to unpack .../09-libstdc++-11-dev_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking libstdc++-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package g++-11.
+Preparing to unpack .../10-g++-11_11.4.0-1ubuntu1~22.04.5_amd64.deb ...
+Unpacking g++-11 (11.4.0-1ubuntu1~22.04.5) ...
+Selecting previously unselected package g++.
+Preparing to unpack .../11-g++_4%3a11.2.0-1ubuntu1_amd64.deb ...
+Unpacking g++ (4:11.2.0-1ubuntu1) ...
+Selecting previously unselected package make.
+Preparing to unpack .../12-make_4.3-4.1build1_amd64.deb ...
+Unpacking make (4.3-4.1build1) ...
+Selecting previously unselected package libdpkg-perl.
+Preparing to unpack .../13-libdpkg-perl_1.21.1ubuntu2.7_all.deb ...
+Unpacking libdpkg-perl (1.21.1ubuntu2.7) ...
+Selecting previously unselected package bzip2.
+Preparing to unpack .../14-bzip2_1.0.8-5ubuntu0.1_amd64.deb ...
+Unpacking bzip2 (1.0.8-5ubuntu0.1) ...
+Selecting previously unselected package lto-disabled-list.
+Preparing to unpack .../15-lto-disabled-list_24_all.deb ...
+Unpacking lto-disabled-list (24) ...
+Selecting previously unselected package dpkg-dev.
+Preparing to unpack .../16-dpkg-dev_1.21.1ubuntu2.7_all.deb ...
+Unpacking dpkg-dev (1.21.1ubuntu2.7) ...
+Selecting previously unselected package build-essential.
+Preparing to unpack .../17-build-essential_12.9ubuntu3_amd64.deb ...
+Unpacking build-essential (12.9ubuntu3) ...
+Selecting previously unselected package libfakeroot:amd64.
+Preparing to unpack .../18-libfakeroot_1.28-1ubuntu1_amd64.deb ...
+Unpacking libfakeroot:amd64 (1.28-1ubuntu1) ...
+Selecting previously unselected package fakeroot.
+Preparing to unpack .../19-fakeroot_1.28-1ubuntu1_amd64.deb ...
+Unpacking fakeroot (1.28-1ubuntu1) ...
+Selecting previously unselected package javascript-common.
+Preparing to unpack .../20-javascript-common_11+nmu1_all.deb ...
+Unpacking javascript-common (11+nmu1) ...
+Selecting previously unselected package libalgorithm-diff-perl.
+Preparing to unpack .../21-libalgorithm-diff-perl_1.201-1_all.deb ...
+Unpacking libalgorithm-diff-perl (1.201-1) ...
+Selecting previously unselected package libalgorithm-diff-xs-perl.
+Preparing to unpack .../22-libalgorithm-diff-xs-perl_0.04-6build3_amd64.deb ...
+Unpacking libalgorithm-diff-xs-perl (0.04-6build3) ...
+Selecting previously unselected package libalgorithm-merge-perl.
+Preparing to unpack .../23-libalgorithm-merge-perl_0.08-3_all.deb ...
+Unpacking libalgorithm-merge-perl (0.08-3) ...
+Selecting previously unselected package libexpat1-dev:amd64.
+Preparing to unpack .../24-libexpat1-dev_2.4.7-1ubuntu0.14_amd64.deb ...
+Unpacking libexpat1-dev:amd64 (2.4.7-1ubuntu0.14) ...
+Selecting previously unselected package libfile-fcntllock-perl.
+Preparing to unpack .../25-libfile-fcntllock-perl_0.22-3build7_amd64.deb ...
+Unpacking libfile-fcntllock-perl (0.22-3build7) ...
+Selecting previously unselected package libjs-jquery.
+Preparing to unpack .../26-libjs-jquery_3.6.0+dfsg+~3.5.13-1_all.deb ...
+Unpacking libjs-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Selecting previously unselected package libjs-underscore.
+Preparing to unpack .../27-libjs-underscore_1.13.2~dfsg-2_all.deb ...
+Unpacking libjs-underscore (1.13.2~dfsg-2) ...
+Selecting previously unselected package libjs-sphinxdoc.
+Preparing to unpack .../28-libjs-sphinxdoc_4.3.2-1_all.deb ...
+Unpacking libjs-sphinxdoc (4.3.2-1) ...
+Selecting previously unselected package zlib1g-dev:amd64.
+Preparing to unpack .../29-zlib1g-dev_1%3a1.2.11.dfsg-2ubuntu9.2_amd64.deb ...
+Unpacking zlib1g-dev:amd64 (1:1.2.11.dfsg-2ubuntu9.2) ...
+Selecting previously unselected package libpython3.10-dev:amd64.
+Preparing to unpack .../30-libpython3.10-dev_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking libpython3.10-dev:amd64 (3.10.12-1~22.04.19) ...
+Selecting previously unselected package libpython3-dev:amd64.
+Preparing to unpack .../31-libpython3-dev_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking libpython3-dev:amd64 (3.10.6-1~22.04.1) ...
+Selecting previously unselected package python3.10-dev.
+Preparing to unpack .../32-python3.10-dev_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking python3.10-dev (3.10.12-1~22.04.19) ...
+Selecting previously unselected package python3-dev.
+Preparing to unpack .../33-python3-dev_3.10.6-1~22.04.1_amd64.deb ...
+Unpacking python3-dev (3.10.6-1~22.04.1) ...
+Selecting previously unselected package python3-pip-whl.
+Preparing to unpack .../34-python3-pip-whl_22.0.2+dfsg-1ubuntu0.7_all.deb ...
+Unpacking python3-pip-whl (22.0.2+dfsg-1ubuntu0.7) ...
+Selecting previously unselected package python3-setuptools-whl.
+Preparing to unpack .../35-python3-setuptools-whl_59.6.0-1.2ubuntu0.22.04.4_all.deb ...
+Unpacking python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.4) ...
+Selecting previously unselected package python3.10-venv.
+Preparing to unpack .../36-python3.10-venv_3.10.12-1~22.04.19_amd64.deb ...
+Unpacking python3.10-venv (3.10.12-1~22.04.19) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.14) ...
+Setting up javascript-common (11+nmu1) ...
+Setting up gcc-11-base:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up python3-setuptools-whl (59.6.0-1.2ubuntu0.22.04.4) ...
+Setting up lto-disabled-list (24) ...
+Setting up libfile-fcntllock-perl (0.22-3build7) ...
+Setting up python3-pip-whl (22.0.2+dfsg-1ubuntu0.7) ...
+Setting up libalgorithm-diff-perl (1.201-1) ...
+Setting up bzip2 (1.0.8-5ubuntu0.1) ...
+Setting up libfakeroot:amd64 (1.28-1ubuntu1) ...
+Setting up libasan6:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up fakeroot (1.28-1ubuntu1) ...
+update-alternatives: using /usr/bin/fakeroot-sysv to provide /usr/bin/fakeroot (fakeroot) in auto mode
+Setting up libexpat1-dev:amd64 (2.4.7-1ubuntu0.14) ...
+Setting up make (4.3-4.1build1) ...
+Setting up libdpkg-perl (1.21.1ubuntu2.7) ...
+Setting up zlib1g-dev:amd64 (1:1.2.11.dfsg-2ubuntu9.2) ...
+Setting up libjs-jquery (3.6.0+dfsg+~3.5.13-1) ...
+Setting up libalgorithm-diff-xs-perl (0.04-6build3) ...
+Setting up libjs-underscore (1.13.2~dfsg-2) ...
+Setting up libalgorithm-merge-perl (0.08-3) ...
+Setting up libtsan0:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up cpp-11 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up python3.10-venv (3.10.12-1~22.04.19) ...
+Setting up dpkg-dev (1.21.1ubuntu2.7) ...
+Setting up libpython3.10-dev:amd64 (3.10.12-1~22.04.19) ...
+Setting up libjs-sphinxdoc (4.3.2-1) ...
+Setting up libgcc-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up python3.10-dev (3.10.12-1~22.04.19) ...
+Setting up gcc-11 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up cpp (4:11.2.0-1ubuntu1) ...
+Setting up libpython3-dev:amd64 (3.10.6-1~22.04.1) ...
+Setting up gcc (4:11.2.0-1ubuntu1) ...
+Setting up python3-dev (3.10.6-1~22.04.1) ...
+Setting up libstdc++-11-dev:amd64 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up g++-11 (11.4.0-1ubuntu1~22.04.5) ...
+Setting up g++ (4:11.2.0-1ubuntu1) ...
+update-alternatives: using /usr/bin/g++ to provide /usr/bin/c++ (c++) in auto mode
+Setting up build-essential (12.9ubuntu3) ...
+Processing triggers for man-db (2.10.2-1) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.19) ...
+
+Running kernel seems to be up-to-date.
+
+Services to be restarted:
+ systemctl restart polkit.service
+
+Service restarts being deferred:
+ /etc/needrestart/restart.d/dbus.service
+ systemctl restart networkd-dispatcher.service
+ systemctl restart unattended-upgrades.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
++ python3 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/home/user/gralora/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ PATH=/home/user/gralora/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
++ git clone -q https://github.com/SqueezeBits/GraLoRA.git GraLoRA
++ cd GraLoRA
++ git rev-parse HEAD
+853e7c9b0d5c7eaa01767566ab53c14ef5479c5a
++ pip install -q -U 'pip<25' 'setuptools<70' wheel
++ pip install -q -r requirements.txt
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ pip install -q --no-build-isolation -r additional_requirements.txt
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ pip install -q -e ./peft --config-settings editable_mode=compat
+
+[notice] A new release of pip is available: 24.3.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
++ python -c 'import torch,flash_attn,deepspeed,transformers,peft; print(torch.__version__,torch.cuda.is_available(),deepspeed.__version__,transformers.__version__,peft.__file__)'
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/cuda/__init__.py:56: FutureWarning: The pynvml package is deprecated. Please install nvidia-ml-py instead. If you did not install pynvml directly, please report this to the maintainers of the package that installed pynvml for you.
+  import pynvml  # type: ignore[import]
+[2026-12-29 21:53:39,364] [INFO] [real_accelerator.py:191:get_accelerator] Setting ds_accelerator to cuda (auto detect)
+2.3.1+cu121 True 0.14.0 4.43.3 /home/user/gralora/GraLoRA/peft/src/peft/__init__.py
++ pip freeze
++ echo SETUP_OK
+SETUP_OK
++ cd /home/user/gralora/GraLoRA
++ . /home/user/gralora/venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ VIRTUAL_ENV=/home/user/gralora/venv
+++ export VIRTUAL_ENV
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ PATH=/home/user/gralora/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin:/snap/bin
+++ export PATH
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='(venv) '
+++ export PS1
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n /usr/bin/bash -o -n '' ']'
+++ hash -r
++ python3 scripts/tools/dl_dataset.py zwhe99/commonsense_170k data/zwhe99/commonsense_170k
+
+Downloading readme:   0%|          | 0.00/95.0 [00:00<?, ?B/s]
+Downloading readme: 100%|██████████| 95.0/95.0 [00:00<00:00, 587kB/s]
+Repo card metadata block was not found. Setting CardData to empty.
+
+Downloading data:   0%|          | 0.00/30.1M [00:00<?, ?B/s]
+Downloading data:  35%|███▍      | 10.5M/30.1M [00:00<00:01, 18.7MB/s]
+Downloading data: 100%|██████████| 30.1M/30.1M [00:00<00:00, 52.7MB/s]
+Downloading data: 100%|██████████| 30.1M/30.1M [00:00<00:00, 41.4MB/s]
+
+Generating train split: 0 examples [00:00, ? examples/s]
+Generating train split: 55000 examples [00:00, 536804.08 examples/s]
+Generating train split: 117000 examples [00:00, 444027.44 examples/s]
+Generating train split: 170420 examples [00:00, 550038.16 examples/s]
+
+Saving the dataset (0/1 shards):   0%|          | 0/170420 [00:00<?, ? examples/s]
+Saving the dataset (0/1 shards):  79%|███████▉  | 135000/170420 [00:00<00:00, 1304126.91 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 170420/170420 [00:00<00:00, 1304126.91 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 170420/170420 [00:00<00:00, 1346844.53 examples/s]
++ python3 scripts/tools/dl_model.py Qwen/Qwen2.5-1.5B
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 22.42it/s]
+Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:24<00:00,  2.45s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:24<00:00,  2.45s/it]
++ git clone -q --depth 1 --filter=blob:none --sparse https://github.com/AGI-Edgerunners/LLM-Adapters.git /home/user/gralora/LLM-Adapters
++ git -C /home/user/gralora/LLM-Adapters sparse-checkout set dataset
++ git -C /home/user/gralora/LLM-Adapters rev-parse HEAD
+816657208af4db747803f87ba40a4c71383fed7a
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/boolq data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' boolq
+boolq 3270
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/piqa data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' piqa
+piqa 1838
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/social_i_qa data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' social_i_qa
+social_i_qa 1954
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/hellaswag data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' hellaswag
+hellaswag 10042
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/winogrande data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' winogrande
+winogrande 1267
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/ARC-Challenge data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' ARC-Challenge
+ARC-Challenge 1172
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/ARC-Easy data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' ARC-Easy
+ARC-Easy 2376
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/openbookqa data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' openbookqa
+openbookqa 500
++ echo DATA_OK
+DATA_OK
+
+
+########## 2026-12-29T21:49:23Z | tpu-vm | setup 2 (succeeded, with dataset and model downloads; E7 = download timeout, retried)
+$ bash setup.sh && bash data.sh repo
++ mkdir -p /home/user/gralora
++ cd /home/user/gralora
++ rm -rf venv repo
++ python3.12 -m venv venv
++ . venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/gralora/venv
+++ VIRTUAL_ENV=/home/user/gralora/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/gralora/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ git clone -q https://github.com/Sunhui26yeah/gralora-torchTPU-run.git repo
++ cd repo
++ git rev-parse HEAD
+bc7f4fd292db118fd5774c7d6067b8afa581152f
++ pip install -q -U pip setuptools wheel
++ pip install -q torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu
++ pip install -q transformers==4.43.3 accelerate==0.34.2 datasets==2.21.0 'numpy>=2,<2.4' fire tqdm sentencepiece protobuf wandb
++ pip install -q --no-deps -e ./peft --config-settings editable_mode=compat
+  /tmp/pip-build-env-99513nfu/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-99513nfu/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-99513nfu/overlay/lib/python3.12/site-packages/setuptools/dist.py:765: BuildBackendWarning: License classifiers are deprecated.
+  !!
+  
+          ********************************************************************************
+          Please consider removing the following classifiers in favor of a SPDX license expression:
+  
+          License :: OSI Approved :: Apache Software License
+  
+          See https://packaging.python.org/en/latest/guides/writing-pyproject-toml/#license for details.
+          ********************************************************************************
+  
+  !!
+    self._finalize_license_expression()
+  /tmp/pip-build-env-99513nfu/overlay/lib/python3.12/site-packages/setuptools/command/editable_wheel.py:375: BuildBackendWarning: Compat editable installs
+  !!
+  
+          ********************************************************************************
+          The 'compat' editable mode is transitional and will be removed
+          in future versions of `setuptools`.
+          Please adapt your code accordingly to use either the 'strict' or the
+          'lenient' modes.
+  
+          See https://setuptools.pypa.io/en/latest/userguide/development_mode.html for details.
+          ********************************************************************************
+  
+  !!
+    mode = _EditableMode.convert(self.mode)
++ python -c 'import torch,transformers,accelerate,peft; print(torch.__version__,transformers.__version__,accelerate.__version__,peft.__file__); x=torch.ones(3,device='\''tpu'\''); print((x+1).cpu())'
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1798581043.277855    2965 pjrt_api.cc:119] GetPjrtApi was found for TPU at /home/user/gralora/venv/lib/python3.12/site-packages/libtpu/libtpu.so
+I0000 00:00:1798581044.691274    2965 device_rt.cc:178] PjRt runtime initialization deferred for tpu
+Successfully renamed PrivateUse1 backend to 'tpu'. Device: device(type='tpu')
+Registered Python module for 'tpu'.
+Device type: tpu, Device index: default
+Initializing TPU distributed runtime
+I0000 00:00:1798581044.692819    2965 libtpu_version.cc:63] Setting libtpu version to: 0.0.55
+I0000 00:00:1798581045.259590    2965 pjrt_api.cc:168] The PJRT plugin has PJRT API version 0.120. The framework PJRT API version is 0.117.
+[libtpu] init: build=libtpu_lts_20261215_a_RC01 cl=1045660263 accelerator_type=v5litepod-1 worker_id=0 --deepsea_chips_per_host_bounds=1,1,1 --deepsea_host_bounds=1,1,1 --deepsea_hal_included_devicepaths= --deepsea_hal_included_devs=0 --runtime_metric_service_port=8431 --deepsea_slice_builder_worker_port=8471 --deepsea_slice_builder_worker_addresses=(1)[10.206.0.3:8471]
+I0000 00:00:1798581045.664442    2965 pjrt_c_api_client.cc:188] PjRtCApiClient created.
+I0000 00:00:1798581045.675798    3129 compilation_cache_utils.cc:220] Tier-3 compilation cache root directory: 
+I0000 00:00:1798581045.675818    3129 tier2_compilation_cache.cc:81] Tier-2 compilation cache is disabled for world size 1.
+I0000 00:00:1798581046.935262    2965 compilation_cache.cc:356] Compilation cache evicted.
+I0000 00:00:1798581046.935286    2965 compilation_cache.cc:211] CompilationCache final stats: num_cache_reqs=2
+num_cache_hits=0 {0.0%}
+num_compilations=2
+num_unbounded_dynamic_hits=0
+peak_compilation_memory_bytes=unknown
+
+2.15.0+cpu 4.43.3 0.34.2 /home/user/gralora/repo/peft/src/peft/__init__.py
+tensor([2., 2., 2.])
++ pip freeze
++ echo SETUP_OK
+SETUP_OK
++ cd /home/user/gralora/repo
++ . /home/user/gralora/venv/bin/activate
+++ deactivate nondestructive
+++ '[' -n '' ']'
+++ '[' -n '' ']'
+++ hash -r
+++ '[' -n '' ']'
+++ unset VIRTUAL_ENV
+++ unset VIRTUAL_ENV_PROMPT
+++ '[' '!' nondestructive = nondestructive ']'
+++ case "$(uname)" in
++++ uname
+++ export VIRTUAL_ENV=/home/user/gralora/venv
+++ VIRTUAL_ENV=/home/user/gralora/venv
+++ _OLD_VIRTUAL_PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ PATH=/home/user/gralora/venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+++ export PATH
+++ VIRTUAL_ENV_PROMPT='(venv) '
+++ export VIRTUAL_ENV_PROMPT
+++ '[' -n '' ']'
+++ '[' -z '' ']'
+++ _OLD_VIRTUAL_PS1=
+++ PS1='((venv) ) '
+++ export PS1
+++ hash -r
++ python3 scripts/tools/dl_dataset.py zwhe99/commonsense_170k data/zwhe99/commonsense_170k
+
+Downloading readme:   0%|          | 0.00/95.0 [00:00<?, ?B/s]
+Downloading readme: 100%|██████████| 95.0/95.0 [00:00<00:00, 966B/s]
+Repo card metadata block was not found. Setting CardData to empty.
+
+Downloading data:   0%|          | 0.00/30.1M [00:00<?, ?B/s]'(ReadTimeoutError("HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: 1cb90238-3d4f-4bbb-8bef-d1389dbab6f5)')' thrown while requesting GET https://huggingface.co/datasets/zwhe99/commonsense_170k/resolve/0bb8db2aeb804406a1bec77e52f8fec5a4da4c3b/data/train-00000-of-00001.parquet
+Retrying in 1s [Retry 1/5].
+'(ReadTimeoutError("HTTPSConnectionPool(host='us.gcp.cdn.hf.co', port=443): Read timed out. (read timeout=10)"), '(Request ID: c48992d5-d96b-48f5-be86-d475fc53e907)')' thrown while requesting GET https://huggingface.co/datasets/zwhe99/commonsense_170k/resolve/0bb8db2aeb804406a1bec77e52f8fec5a4da4c3b/data/train-00000-of-00001.parquet
+Retrying in 2s [Retry 2/5].
+
+Downloading data:  35%|███▍      | 10.5M/30.1M [00:28<00:54, 362kB/s]
+Downloading data:  70%|██████▉   | 21.0M/30.1M [00:29<00:10, 875kB/s]
+Downloading data: 100%|██████████| 30.1M/30.1M [00:29<00:00, 1.50MB/s]
+
+Generating train split:   0%|          | 0/170420 [00:00<?, ? examples/s][A
+Downloading data: 100%|██████████| 30.1M/30.1M [00:29<00:00, 1.03MB/s]
+
+
+Generating train split:  42%|████▏     | 72000/170420 [00:00<00:00, 711642.79 examples/s][A
+
+Generating train split: 100%|██████████| 170420/170420 [00:00<00:00, 690912.80 examples/s][A
+Generating train split: 100%|██████████| 170420/170420 [00:00<00:00, 692767.44 examples/s]
+
+Saving the dataset (0/1 shards):   0%|          | 0/170420 [00:00<?, ? examples/s]
+Saving the dataset (0/1 shards):  71%|███████   | 121000/170420 [00:00<00:00, 1186230.17 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 170420/170420 [00:00<00:00, 1186230.17 examples/s]
+Saving the dataset (1/1 shards): 100%|██████████| 170420/170420 [00:00<00:00, 1305627.67 examples/s]
++ python3 scripts/tools/dl_model.py Qwen/Qwen2.5-1.5B
+
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]
+Fetching 10 files:  80%|████████  | 8/10 [00:00<00:00, 28.26it/s]
+Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:02,  2.22s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.10s/it]
+Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.10s/it]
++ git clone -q --depth 1 --filter=blob:none --sparse https://github.com/AGI-Edgerunners/LLM-Adapters.git /home/user/gralora/LLM-Adapters
++ git -C /home/user/gralora/LLM-Adapters sparse-checkout set dataset
++ git -C /home/user/gralora/LLM-Adapters rev-parse HEAD
+816657208af4db747803f87ba40a4c71383fed7a
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/boolq data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' boolq
+boolq 3270
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/piqa data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' piqa
+piqa 1838
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/social_i_qa data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' social_i_qa
+social_i_qa 1954
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/hellaswag data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' hellaswag
+hellaswag 10042
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/winogrande data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' winogrande
+winogrande 1267
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/ARC-Challenge data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' ARC-Challenge
+ARC-Challenge 1172
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/ARC-Easy data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' ARC-Easy
+ARC-Easy 2376
++ for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa
++ cp -r /home/user/gralora/LLM-Adapters/dataset/openbookqa data/
++ python3 -c 'import json,sys;print(sys.argv[1],len(json.load(open('\''data/'\''+sys.argv[1]+'\''/test.json'\''))))' openbookqa
+openbookqa 500
++ echo DATA_OK
+DATA_OK
+
+
+########## Scripts used
+--- TPU setup.sh (final)
+set -x
+mkdir -p ~/gralora && cd ~/gralora
+rm -rf venv repo; python3.12 -m venv venv && . venv/bin/activate
+git clone -q https://github.com/Sunhui26yeah/gralora-torchTPU-run.git repo && cd repo && git rev-parse HEAD
+pip install -q -U pip setuptools wheel || { echo SETUP_FAILED; exit 1; }
+pip install -q torch_tpu==0.3.0 torch==2.15.0 --extra-index-url https://download.pytorch.org/whl/cpu || { echo SETUP_FAILED; exit 1; }
+pip install -q transformers==4.43.3 accelerate==0.34.2 datasets==2.21.0 "numpy>=2,<2.4" fire tqdm sentencepiece protobuf wandb || { echo SETUP_FAILED; exit 1; }
+pip install -q --no-deps -e ./peft --config-settings editable_mode=compat || { echo SETUP_FAILED; exit 1; }
+python -c "import torch,transformers,accelerate,peft; print(torch.__version__,transformers.__version__,accelerate.__version__,peft.__file__); x=torch.ones(3,device='tpu'); print((x+1).cpu())" || { echo SETUP_FAILED; exit 1; }
+pip freeze > ~/gralora/pip_freeze.txt; echo SETUP_OK
+
+--- GPU setup.sh (before the apt-get lines were added with sed)
+set -x
+mkdir -p ~/gralora && cd ~/gralora
+python3 -m venv venv || (python3 -m pip install --user virtualenv && python3 -m virtualenv venv)
+. venv/bin/activate
+git clone -q https://github.com/SqueezeBits/GraLoRA.git GraLoRA && cd GraLoRA && git rev-parse HEAD
+pip install -q -U "pip<25" "setuptools<70" wheel && pip install -q -r requirements.txt && pip install -q --no-build-isolation -r additional_requirements.txt && pip install -q -e ./peft --config-settings editable_mode=compat || { echo SETUP_FAILED; exit 1; }
+python -c "import torch,flash_attn,deepspeed,transformers,peft; print(torch.__version__,torch.cuda.is_available(),deepspeed.__version__,transformers.__version__,peft.__file__)" || { echo SETUP_FAILED; exit 1; }
+pip freeze > ~/gralora/pip_freeze.txt; echo SETUP_OK
+
+--- data.sh (both VMs)
+set -x
+cd ~/gralora/$1; . ~/gralora/venv/bin/activate
+python3 scripts/tools/dl_dataset.py zwhe99/commonsense_170k data/zwhe99/commonsense_170k || { echo DATA_FAILED; exit 1; }
+python3 scripts/tools/dl_model.py Qwen/Qwen2.5-1.5B || { echo DATA_FAILED; exit 1; }
+git clone -q --depth 1 --filter=blob:none --sparse https://github.com/AGI-Edgerunners/LLM-Adapters.git ~/gralora/LLM-Adapters || { echo DATA_FAILED; exit 1; }
+git -C ~/gralora/LLM-Adapters sparse-checkout set dataset
+git -C ~/gralora/LLM-Adapters rev-parse HEAD
+for d in boolq piqa social_i_qa hellaswag winogrande ARC-Challenge ARC-Easy openbookqa; do cp -r ~/gralora/LLM-Adapters/dataset/$d data/; python3 -c "import json,sys;print(sys.argv[1],len(json.load(open('data/'+sys.argv[1]+'/test.json'))))" $d; done
+echo DATA_OK
