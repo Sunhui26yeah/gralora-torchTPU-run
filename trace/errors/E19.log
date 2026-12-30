@@ -1,0 +1,60 @@
+##### occurrence at 2026-12-29T21:52:20Z on tpu: attempt 1 (PR #8): launch script, see command.sh next to trace/attempt-1/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/attempt-1/run.log; first lines below)
+Map: 100%|██████████| 170420/170420 [01:16<00:00, 2229.32 examples/s]
+/home/user/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T21:54:29Z on gpu: GPU smoke, first try: launch script, see command.sh next to ~/gralora/failed/smoke_1
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in ~/gralora/failed/smoke_1; first lines below)
+Map: 100%|██████████| 170420/170420 [01:57<00:00, 1444.96 examples/s]
+/home/user/gralora/venv/lib/python3.10/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T22:01:14Z on gpu: GPU smoke, second try: launch script, see command.sh next to ~/gralora/failed/smoke_2_micro8_stopped
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in ~/gralora/failed/smoke_2_micro8_stopped; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.10/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T22:07:37Z on gpu: GPU smoke run: launch script, see command.sh next to trace/gpu_smoke/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/gpu_smoke/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.10/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T22:11:33Z on tpu: attempt 2 (PR #16): launch script, see command.sh next to trace/attempt-2/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/attempt-2/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T22:38:33Z on tpu: attempt 3 (PR #20): launch script, see command.sh next to trace/attempt-3/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/attempt-3/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T23:06:13Z on gpu: GPU full run: launch script, see command.sh next to trace/gpu_full/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/gpu_full/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.10/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T23:06:50Z on tpu: attempt 4 (PR #23): launch script, see command.sh next to trace/attempt-4/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/attempt-4/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T23:27:02Z on tpu: attempt 5 (PR #24): launch script, see command.sh next to trace/attempt-5/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/attempt-5/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(
+##### occurrence at 2026-12-29T23:28:23Z on tpu: attempt 6 (PR #27): launch script, see command.sh next to trace/attempt-6/run.log
+FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of Transformers. Use `eval_strategy` instead
+(1 matching lines in this run; the complete output is in trace/attempt-6/run.log; first lines below)
+trainable params: 73,859,072 || all params: 1,617,573,376 || trainable%: 4.5660
+/home/user/gralora/venv/lib/python3.12/site-packages/transformers/training_args.py:1525: FutureWarning: `evaluation_strategy` is deprecated and will be removed in version 4.46 of 🤗 Transformers. Use `eval_strategy` instead
+  warnings.warn(

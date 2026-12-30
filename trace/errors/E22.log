@@ -1,0 +1,18 @@
+##### occurrence at 2026-12-29T22:01:14Z on gpu: GPU smoke, second try: launch script, see command.sh next to ~/gralora/failed/smoke_2_micro8_stopped
+UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation
+(1 matching lines in this run; the complete output is in ~/gralora/failed/smoke_2_micro8_stopped; first lines below)
+Emitting ninja build file /home/user/.cache/torch_extensions/py310_cu121/cpu_adam/build.ninja...
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/utils/cpp_extension.py:1967: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+##### occurrence at 2026-12-29T22:07:37Z on gpu: GPU smoke run: launch script, see command.sh next to trace/gpu_smoke/run.log
+UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation
+(1 matching lines in this run; the complete output is in trace/gpu_smoke/run.log; first lines below)
+Emitting ninja build file /home/user/.cache/torch_extensions/py310_cu121/cpu_adam/build.ninja...
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/utils/cpp_extension.py:1967: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].
+##### occurrence at 2026-12-29T23:06:13Z on gpu: GPU full run: launch script, see command.sh next to trace/gpu_full/run.log
+UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation
+(1 matching lines in this run; the complete output is in trace/gpu_full/run.log; first lines below)
+Emitting ninja build file /home/user/.cache/torch_extensions/py310_cu121/cpu_adam/build.ninja...
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/utils/cpp_extension.py:1967: UserWarning: TORCH_CUDA_ARCH_LIST is not set, all archs for visible cards are included for compilation. 
+If this is not desired, please set os.environ['TORCH_CUDA_ARCH_LIST'].

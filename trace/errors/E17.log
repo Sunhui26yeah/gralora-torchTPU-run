@@ -1,0 +1,2 @@
+##### occurrence at 2026-12-30T00:55:00Z on local: rm -f /tmp/gl-*-tpu (clear a stale ssh control socket before reconnecting)
+(eval):2: no matches found: /tmp/gl-*-tpu

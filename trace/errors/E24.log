@@ -1,0 +1,8 @@
+##### occurrence at 2026-12-29T22:07:37Z on gpu: GPU smoke run: launch script, see command.sh next to trace/gpu_smoke/run.log
+UserWarning: Positional args are being deprecated, use kwargs instead (torch.nn.Module.state_dict)
+(2 matching lines in this run; the complete output is in trace/gpu_smoke/run.log; first lines below)
+
+100%|██████████| 50/50 [18:28<00:00, 22.00s/it]/home/user/gralora/venv/lib/python3.10/site-packages/torch/nn/modules/module.py:1898: UserWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/master/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  warnings.warn(
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/nn/modules/module.py:1898: UserWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/master/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  warnings.warn(
