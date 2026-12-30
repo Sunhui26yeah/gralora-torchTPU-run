@@ -1,0 +1,16 @@
+{
+ "attempt": 6,
+ "type": "full",
+ "sha": "e955add03a7ae19d90ac783238ee5b6584b0c135",
+ "branch": "attempt-6",
+ "pr": 27,
+ "start_utc": "2026-12-29T23:28:23Z",
+ "end_utc": "2026-12-30T02:32:07Z",
+ "exit_code": 0,
+ "wall_time_s": 11024.0,
+ "consistency": [],
+ "consistent": "not applicable",
+ "error_first_line": null,
+ "fixes_issue": 26,
+ "opened_issue": null
+}
