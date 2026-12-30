@@ -1,0 +1,120 @@
+{
+ "note": "Numbers only. Prices are the Claude Opus 5.5 list prices given in the task: 4 USD input, 8 USD one-hour cache write, 0.20 USD cache read, 20 USD output, per million tokens. They are applied to every call, although the main session ran on Claude Opus 5.6 and two web-lookup subagents on Claude Haiku 5.5. Counted until this file was written.",
+ "phase_definition": {
+  "selection_and_setup": "start of the session to the first launch on the TPU (attempt 1, 2026-12-29T21:52:20Z); includes setup attempt 0",
+  "migration": "first launch to the comparison of attempt 6 with the GPU full run (2026-12-30T10:17Z)",
+  "reporting": "after that"
+ },
+ "total": {
+  "api_calls": 131,
+  "input_tokens": 2982,
+  "cache_write_tokens": 682855,
+  "cache_read_tokens": 27393876,
+  "output_tokens": 212914,
+  "cost_usd": 15.21
+ },
+ "by_phase": {
+  "selection_and_setup": {
+   "api_calls": 28,
+   "input_tokens": 58,
+   "cache_write_tokens": 277597,
+   "cache_read_tokens": 2561493,
+   "output_tokens": 65022,
+   "cost_usd": 4.03
+  },
+  "migration": {
+   "api_calls": 93,
+   "input_tokens": 2902,
+   "cache_write_tokens": 356598,
+   "cache_read_tokens": 23581985,
+   "output_tokens": 127367,
+   "cost_usd": 10.13
+  },
+  "reporting": {
+   "api_calls": 10,
+   "input_tokens": 22,
+   "cache_write_tokens": 48660,
+   "cache_read_tokens": 1250398,
+   "output_tokens": 20525,
+   "cost_usd": 1.05
+  }
+ },
+ "subagents_only": {
+  "api_calls": 8,
+  "input_tokens": 16,
+  "cache_write_tokens": 125089,
+  "cache_read_tokens": 158782,
+  "output_tokens": 25702,
+  "cost_usd": 1.55
+ },
+ "agent_operation_time_min": {
+  "total": 41.8,
+  "by_phase": {
+   "selection_and_setup": 13.9,
+   "migration": 23.7,
+   "reporting": 4.2
+  }
+ },
+ "excluded_intervals_utc": [
+  {
+   "what": "attempt 1",
+   "start": "2026-12-29T21:52:20Z",
+   "end": "2026-12-29T21:53:50Z"
+  },
+  {
+   "what": "GPU smoke, first try",
+   "start": "2026-12-29T21:54:29Z",
+   "end": "2026-12-29T21:56:46Z"
+  },
+  {
+   "what": "GPU smoke, second try",
+   "start": "2026-12-29T22:01:14Z",
+   "end": "2026-12-29T22:03:37Z"
+  },
+  {
+   "what": "GPU smoke, third try",
+   "start": "2026-12-29T22:06:26Z",
+   "end": "2026-12-29T22:06:28Z"
+  },
+  {
+   "what": "GPU smoke run",
+   "start": "2026-12-29T22:07:37Z",
+   "end": "2026-12-29T22:28:18Z"
+  },
+  {
+   "what": "attempt 2",
+   "start": "2026-12-29T22:11:33Z",
+   "end": "2026-12-29T22:26:45Z"
+  },
+  {
+   "what": "attempt 3",
+   "start": "2026-12-29T22:38:33Z",
+   "end": "2026-12-29T22:54:49Z"
+  },
+  {
+   "what": "wait for approval",
+   "start": "2026-12-29T22:39:30Z",
+   "end": "2026-12-29T23:04:24Z"
+  },
+  {
+   "what": "GPU full run",
+   "start": "2026-12-29T23:06:13Z",
+   "end": "2026-12-30T10:14:28Z"
+  },
+  {
+   "what": "attempt 4",
+   "start": "2026-12-29T23:06:50Z",
+   "end": "2026-12-29T23:26:00Z"
+  },
+  {
+   "what": "attempt 5",
+   "start": "2026-12-29T23:27:02Z",
+   "end": "2026-12-29T23:27:12Z"
+  },
+  {
+   "what": "attempt 6",
+   "start": "2026-12-29T23:28:23Z",
+   "end": "2026-12-30T02:32:07Z"
+  }
+ ]
+}
