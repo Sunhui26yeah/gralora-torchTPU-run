@@ -6,3 +6,14 @@ UserWarning: Positional args are being deprecated, use kwargs instead (torch.nn.
   warnings.warn(
 /home/user/gralora/venv/lib/python3.10/site-packages/torch/nn/modules/module.py:1898: UserWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/master/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
   warnings.warn(
+##### occurrence at 2026-12-30T09:48:15Z on gpu: GPU full run (evaluation part): launch script, see command.sh next to trace/gpu_full/run.log
+UserWarning: Positional args are being deprecated, use kwargs instead (torch.nn.Module.state_dict)
+(3 matching lines in this run; the complete output is in trace/gpu_full/run.log; first lines below)
+
+ 50%|█████     | 887/1774 [5:20:17<5:22:20, 21.80s/it]/home/user/gralora/venv/lib/python3.10/site-packages/torch/nn/modules/module.py:1898: UserWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/master/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  warnings.warn(
+
+100%|██████████| 1774/1774 [10:40:59<00:00, 21.87s/it]/home/user/gralora/venv/lib/python3.10/site-packages/torch/nn/modules/module.py:1898: UserWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/master/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  warnings.warn(
+/home/user/gralora/venv/lib/python3.10/site-packages/torch/nn/modules/module.py:1898: UserWarning: Positional args are being deprecated, use kwargs instead. Refer to https://pytorch.org/docs/master/generated/torch.nn.Module.html#torch.nn.Module.state_dict for details.
+  warnings.warn(
