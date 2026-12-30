@@ -1,0 +1,2 @@
+##### occurrence at 2026-12-30T10:21:04Z on local: python3 -c "import matplotlib"
+ModuleNotFoundError: No module named 'matplotlib'
